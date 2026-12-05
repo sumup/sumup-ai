@@ -7,7 +7,7 @@ default:
 help:
   @just --list --unsorted
 
-# Verify the root plugin layout.
+# Verify the plugin layout and the generated Grok skills.
 sync-skills:
   ./scripts/sync-skills.sh
 
@@ -23,6 +23,7 @@ validate-claude-plugin:
 verify-agent-plugin:
   uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/plugin.schema.json plugin.json
   uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/mcp.schema.json mcp.json
+  uvx check-jsonschema --schemafile https://antigravity.google/schemas/v1/plugin.json .antigravity-plugin/plugin.json
   python3 scripts/validate-plugins.py
 
 # Verify the Cursor plugin payload contains the manifest and root skill files.

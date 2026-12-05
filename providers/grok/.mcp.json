@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sumup-docs": {
+      "type": "http",
+      "url": "https://developer.sumup.com/mcp"
+    }
+  }
+}

@@ -12,9 +12,9 @@
 - Keep each skill usable on its own. Preserve payment and credential safeguards, and match the workflow to the user's request.
 - Keep shared metadata in the client manifests consistent with root `plugin.json`.
 
-The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the repository root. Native clients also use `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`, and `gemini-extension.json`.
+The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the repository root. Kiro, VS Code, and GitHub Copilot CLI use this package. The root also carries native manifests for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Antigravity reads its account MCP connection from `mcp_config.json`.
 
-For MCP, `mcp.json` uses `streamable-http`, `.mcp.json` uses `http`, and Gemini uses `httpUrl`. All point to `https://mcp.sumup.com/mcp` and use OAuth.
+The Grok Build marketplace points to `providers/grok/`. This package uses the public documentation MCP server. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Grok copy and commit it with the source changes.
 
 ### Plugin Documentation
 
@@ -27,6 +27,8 @@ For MCP, `mcp.json` uses `streamable-http`, `.mcp.json` uses `http`, and Gemini 
 | Claude Code | [Plugin manifest](https://code.claude.com/docs/en/plugins-reference), [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference) |
 | Cursor | [Plugin reference](https://cursor.com/docs/reference/plugins) |
 | Gemini CLI | [Extension reference](https://geminicli.com/docs/extensions/reference/), [releases](https://geminicli.com/docs/extensions/releasing/) |
+| Google Antigravity | [Plugin authoring](https://antigravity.google/docs/build-plugins/) |
+| Grok Build | [Plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
 | Kiro | [Power format](https://kiro.dev/docs/powers/create/) |
 | VS Code / GitHub Copilot | [Plugin authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |
 | Skill discovery | [Agent Skills Discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) |
@@ -50,6 +52,8 @@ Bump the version in these files when releasing changes, so clients can refresh c
 - `plugin.json` and `.codex-plugin/plugin.json`
 - `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
 - `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`
+- `.antigravity-plugin/plugin.json`
+- `providers/grok/.grok-plugin/plugin.json` and `.grok-plugin/marketplace.json`
 - `gemini-extension.json`
 
 `.agents/plugins/marketplace.json` points to the plugin root and has no separate version. Run `just verify-agent-plugin` after updating release metadata.

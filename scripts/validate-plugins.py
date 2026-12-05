@@ -92,8 +92,13 @@ def validate():
     interface = openai["interface"]
     validate_openai(openai)
 
-    for client in ("claude", "codex", "cursor"):
-        path = f".{client}-plugin/plugin.json"
+    for path in (
+        ".claude-plugin/plugin.json",
+        ".codex-plugin/plugin.json",
+        ".cursor-plugin/plugin.json",
+        ".antigravity-plugin/plugin.json",
+        "providers/grok/.grok-plugin/plugin.json",
+    ):
         manifest = read(path)
         for key in ("name", "version", "description", "author", "homepage",
                     "repository", "license", "keywords"):
@@ -104,7 +109,7 @@ def validate():
         if "mcpServers" in manifest:
             require(local_path(manifest["mcpServers"]) == ROOT / ".mcp.json",
                     f"{path}: expected the native MCP configuration")
-        if client == "codex":
+        if path == ".codex-plugin/plugin.json":
             require(manifest["interface"] == interface, "Codex presentation metadata differs")
             require(manifest["extensions"]["com.openai"] ==
                     {key: value for key, value in openai.items() if key != "interface"},
@@ -115,10 +120,11 @@ def validate():
     for key in ("composerIcon", "logo"):
         local_path(interface[key])
 
-    for client, path in (
-        ("claude", ".claude-plugin/marketplace.json"),
-        ("cursor", ".cursor-plugin/marketplace.json"),
-        ("codex", ".agents/plugins/marketplace.json"),
+    for client, path, plugin_root in (
+        ("claude", ".claude-plugin/marketplace.json", ROOT),
+        ("cursor", ".cursor-plugin/marketplace.json", ROOT),
+        ("codex", ".agents/plugins/marketplace.json", ROOT),
+        ("grok", ".grok-plugin/marketplace.json", ROOT / "providers/grok"),
     ):
         marketplace = read(path)
         require(marketplace["name"] == name, f"{path}: unexpected marketplace name")
@@ -131,24 +137,26 @@ def validate():
         if client == "codex":
             require(source["source"] == "local", f"{path}: expected a local source")
             source = source["path"]
-        require(local_path(source) == ROOT, f"{path}: source must point to the plugin root")
+        if client == "grok":
+            require(source == plugin_root.relative_to(ROOT).as_posix(),
+                    f"{path}: Grok requires a repository-relative path without a leading dot")
+        require(local_path(source) == plugin_root, f"{path}: source must point to the plugin root")
         if "logo" in entry:
             local_path(entry["logo"])
 
-    # Native clients and Agent Plugins use different transport field names.
-    endpoint = "https://mcp.sumup.com/mcp"
-    for path, transport, url_field in (
-        ("mcp.json", "streamable-http", "url"),
-        (".mcp.json", "http", "url"),
-        ("gemini-extension.json", None, "httpUrl"),
+    account_endpoint = "https://mcp.sumup.com/mcp"
+    for path, server_name, fields in (
+        ("mcp.json", name, {"type": "streamable-http", "url": account_endpoint}),
+        (".mcp.json", name, {"type": "http", "url": account_endpoint}),
+        ("gemini-extension.json", name, {"httpUrl": account_endpoint}),
+        ("mcp_config.json", name, {"url": account_endpoint}),
+        ("providers/grok/.mcp.json", "sumup-docs", {
+            "type": "http",
+            "url": "https://developer.sumup.com/mcp",
+        }),
     ):
-        config = read(path)
-        require(set(config["mcpServers"]) == {name}, f"{path}: unexpected MCP servers")
-        server = config["mcpServers"][name]
-        expected = {url_field: endpoint}
-        if transport:
-            expected["type"] = transport
-        require(server == expected, f"{path}: expected the hosted OAuth server configuration")
+        require(read(path)["mcpServers"] == {server_name: fields},
+                f"{path}: unexpected MCP server configuration")
 
     gemini = read("gemini-extension.json")
     require(gemini["name"] == name and gemini["version"] == version,

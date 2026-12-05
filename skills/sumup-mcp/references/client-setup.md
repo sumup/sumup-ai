@@ -45,4 +45,22 @@ Merge this into `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one p
 
 Complete authorization in Cursor's MCP settings.
 
+### Google Antigravity
+
+```bash
+agy plugin install https://github.com/sumup/sumup-ai
+```
+
+Open the bundled SumUp MCP server and sign in through the browser in Antigravity App, CLI, or IDE.
+
+### Other clients
+
 For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp MCP setup guide](https://developer.sumup.com/tools/llms/mcp-server/) and the client's current documentation. Use the client's actual configuration schema; field names differ between clients.
+
+## Grok Build and public documentation
+
+```bash
+grok plugin install 'sumup/sumup-ai#providers/grok'
+```
+
+The Grok Build plugin connects to `https://developer.sumup.com/mcp` to list and read SumUp documentation. For merchant or transaction queries, use a client that can authorize the SumUp account server.
