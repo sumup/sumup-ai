@@ -6,7 +6,12 @@ import { format } from "prettier";
 import { annotationsForOperation } from "./annotations.js";
 import { EXCLUDED_OPERATION_IDS } from "./exclusions.js";
 import { formatPropertyKey, toTemplateLiteral } from "./utils.js";
-import { collectObjectFields, type ObjectField, schemaToZod } from "./zod.js";
+import {
+  collectObjectFields,
+  type ObjectField,
+  type SchemaToZodOptions,
+  schemaToZod,
+} from "./zod.js";
 
 type NormalizedField = ObjectField & {
   originalName: string;
@@ -61,18 +66,56 @@ export async function generate(
     a.localeCompare(b),
   );
   const generatedTagDirs = new Set(entries.map(([tag]) => kebabCase(tag)));
+  const entryModes = getTransactionEntryModes(spec);
+  const schemaOptions = {
+    enumAliases: entryModes
+      ? new Map([[entryModes.schema, entryModes.aliases]])
+      : undefined,
+  };
 
   cleanupStaleGeneratedTagDirs(options.outputDir, generatedTagDirs);
 
   for (const [tag, operations] of entries) {
     const tagDir = resolve(options.outputDir, kebabCase(tag));
     mkdirSync(tagDir, { recursive: true });
-    await writeParametersFile(tagDir, operations);
-    await writeToolsFile(tagDir, operations, tag);
+    await writeParametersFile(tagDir, operations, schemaOptions);
+    await writeToolsFile(tagDir, operations, tag, entryModes);
     await writeIndexFile(tagDir, operations);
   }
 
   await writeRegistryFile(options.outputDir, entries);
+}
+
+// The transaction API uses lowercase entry modes. Keep the uppercase forms
+// that toolkit callers have used and translate them when sending filters.
+function getTransactionEntryModes(spec: OpenAPIV3_1.Document) {
+  const schema = spec.components?.schemas?.EntryMode;
+  if (!schema || "$ref" in schema || !schema.enum?.length) return;
+  const modes = schema.enum.filter(
+    (value): value is string => typeof value === "string",
+  );
+  if (modes.length !== schema.enum.length) return;
+
+  const canonical = new Set(modes);
+  const aliases = modes
+    .map(
+      (mode) =>
+        [
+          mode === "na" ? "N/A" : mode.toUpperCase().replaceAll(" ", "_"),
+          mode,
+        ] as const,
+    )
+    .filter(([alias]) => !canonical.has(alias));
+  if (aliases.length === 0) return;
+
+  return {
+    schema,
+    aliases: aliases.map(([alias]) => alias),
+    wireValues: Object.fromEntries([
+      ...modes.map((mode) => [mode, mode] as const),
+      ...aliases,
+    ]),
+  };
 }
 
 function cleanupStaleGeneratedTagDirs(
@@ -320,16 +363,17 @@ function normalizeRequestBody(requestBody?: OpenAPIV3_1.RequestBodyObject) {
 async function writeParametersFile(
   dir: string,
   operations: OperationDetails[],
+  schemaOptions: SchemaToZodOptions,
 ) {
   const parts: string[] = [`import { z } from "zod";`, ""];
 
   for (const operation of operations) {
     parts.push(
-      `export const ${operation.paramConst} = ${buildParameterSchema(operation)};`,
+      `export const ${operation.paramConst} = ${buildParameterSchema(operation, schemaOptions)};`,
       "",
     );
     parts.push(
-      `export const ${operation.resultConst} = ${buildResultSchema(operation)};`,
+      `export const ${operation.resultConst} = ${buildResultSchema(operation, schemaOptions)};`,
       "",
     );
   }
@@ -340,7 +384,10 @@ async function writeParametersFile(
   writeFileSync(join(dir, "parameters.ts"), `${content}\n`);
 }
 
-function buildParameterSchema(operation: OperationDetails) {
+function buildParameterSchema(
+  operation: OperationDetails,
+  schemaOptions: SchemaToZodOptions,
+) {
   const fields = [
     ...operation.pathParams,
     ...operation.queryParams,
@@ -349,7 +396,7 @@ function buildParameterSchema(operation: OperationDetails) {
   const shape: string[] = [];
 
   for (const field of fields) {
-    const schemaResult = schemaToZod(field.schema);
+    const schemaResult = schemaToZod(field.schema, schemaOptions);
     let expr = schemaResult.code;
     if (!field.required) {
       expr += ".optional()";
@@ -371,7 +418,10 @@ function buildParameterSchema(operation: OperationDetails) {
   return expression;
 }
 
-function buildResultSchema(operation: OperationDetails) {
+function buildResultSchema(
+  operation: OperationDetails,
+  schemaOptions: SchemaToZodOptions,
+) {
   const responses = operation.responses ?? operation.responses;
   if (!responses || typeof responses !== "object") {
     return "z.any()";
@@ -408,6 +458,7 @@ function buildResultSchema(operation: OperationDetails) {
 
   const schema = json.schema as OpenAPIV3_1.SchemaObject;
   const schemaResult = schemaToZod(schema, {
+    ...schemaOptions,
     allowNullableAdditionalProperties: true,
     looseEmptyObject: true,
     passthroughObjects: true,
@@ -427,6 +478,7 @@ async function writeToolsFile(
   dir: string,
   operations: OperationDetails[],
   tag: string,
+  entryModes?: ReturnType<typeof getTransactionEntryModes>,
 ) {
   const resourceProperty = camelCase(tag);
   const paramImports = operations.map((op) => op.paramConst).join(",\n  ");
@@ -443,13 +495,36 @@ async function writeToolsFile(
     "",
   ];
 
+  const normalizedOperation =
+    entryModes &&
+    operations.find(
+      (operation) =>
+        operation.operationId === "ListTransactionsV2.1" &&
+        operation.queryParams.some(
+          (field) =>
+            field.name === "entry_modes" &&
+            field.schema.type === "array" &&
+            field.schema.items === entryModes.schema,
+        ),
+    );
+  if (normalizedOperation && entryModes) {
+    parts.push(
+      `const transactionEntryModes = ${JSON.stringify(entryModes.wireValues)} as const;`,
+      "",
+    );
+  }
+
   for (const operation of operations) {
     const pathNames = operation.pathParams.map((param) => param.name);
     const hasPathParams = pathNames.length > 0;
     const destructured = hasPathParams
       ? `{ ${pathNames.join(", ")}, ...args }`
       : "args";
-    const callArgs = [...pathNames, "args"];
+    const requestArgs =
+      operation === normalizedOperation
+        ? "{ ...args, entry_modes: args.entry_modes?.map((mode) => transactionEntryModes[mode]) }"
+        : "args";
+    const callArgs = [...pathNames, requestArgs];
     const description = operation.description
       ? toTemplateLiteral(operation.description)
       : "`No description provided.`";
