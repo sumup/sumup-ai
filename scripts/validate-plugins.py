@@ -97,7 +97,7 @@ def validate():
         ".codex-plugin/plugin.json",
         ".cursor-plugin/plugin.json",
         ".antigravity-plugin/plugin.json",
-        "providers/grok/.grok-plugin/plugin.json",
+        "grok/.grok-plugin/plugin.json",
     ):
         manifest = read(path)
         for key in ("name", "version", "description", "author", "homepage",
@@ -124,7 +124,7 @@ def validate():
         ("claude", ".claude-plugin/marketplace.json", ROOT),
         ("cursor", ".cursor-plugin/marketplace.json", ROOT),
         ("codex", ".agents/plugins/marketplace.json", ROOT),
-        ("grok", ".grok-plugin/marketplace.json", ROOT / "providers/grok"),
+        ("grok", ".grok-plugin/marketplace.json", ROOT / "grok"),
     ):
         marketplace = read(path)
         require(marketplace["name"] == name, f"{path}: unexpected marketplace name")
@@ -150,7 +150,7 @@ def validate():
         (".mcp.json", name, {"type": "http", "url": account_endpoint}),
         ("gemini-extension.json", name, {"httpUrl": account_endpoint}),
         ("mcp_config.json", name, {"url": account_endpoint}),
-        ("providers/grok/.mcp.json", "sumup-docs", {
+        ("grok/.mcp.json", "sumup-docs", {
             "type": "http",
             "url": "https://developer.sumup.com/mcp",
         }),

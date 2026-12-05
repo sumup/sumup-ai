@@ -24,7 +24,7 @@ Start a new session and sign in with SumUp when prompted.
 ### Grok Build
 
 ```sh
-grok plugin install 'sumup/sumup-ai#providers/grok'
+grok plugin install 'sumup/sumup-ai#grok'
 ```
 
 The Grok Build plugin includes SumUp skills and the public documentation MCP server at `https://developer.sumup.com/mcp`.
