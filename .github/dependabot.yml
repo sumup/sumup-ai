@@ -42,7 +42,6 @@ updates:
           - "jest"
           - "ts-jest"
           - "ts-node"
-          - "typedoc"
           - "typescript"
       rslib:
         dependency-type: development
@@ -56,6 +55,19 @@ updates:
           - "@modelcontextprotocol/sdk"
           - "@openai/agents"
           - "ai"
+  - package-ecosystem: "npm"
+    directory: "/typescript/docs-tooling"
+    open-pull-requests-limit: 5
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      tooling:
+        dependency-type: development
+        patterns:
+          - "typedoc"
+          - "typescript"
   - package-ecosystem: "github-actions"
     directory: "/"
     open-pull-requests-limit: 5

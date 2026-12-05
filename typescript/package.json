@@ -65,7 +65,6 @@
     "@types/node": "^26.6.11",
     "rsbuild-plugin-publint": "^1.0.0",
     "ts-node": "^10.9.2",
-    "typedoc": "^0.28.20",
     "typescript": "^7.0.2"
   },
   "files": [
