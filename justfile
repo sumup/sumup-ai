@@ -58,10 +58,9 @@ verify-cursor-plugin-skills:
   test -f skills/sumup-mcp/SKILL.md
   test -f skills/sumup-testing/SKILL.md
 
-# Verify the Gemini extension payload contains the manifest and context files.
+# Verify the Gemini extension payload contains the manifest and skills.
 verify-gemini-extension:
   test -f gemini-extension.json
-  test -f GEMINI.md
   test -f skills/sumup/SKILL.md
   test -f skills/sumup-best-practices/SKILL.md
   test -f skills/upgrade-sumup/SKILL.md

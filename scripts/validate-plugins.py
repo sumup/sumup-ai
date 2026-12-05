@@ -161,7 +161,6 @@ def validate():
     gemini = read("gemini-extension.json")
     require(gemini["name"] == name and gemini["version"] == version,
             "Gemini extension identity differs from plugin.json")
-    local_path(gemini["contextFileName"])
 
     skills = sorted((ROOT / "skills").iterdir())
     require(bool(skills), "No skills found")
