@@ -1,0 +1,19 @@
+{
+  "name": "sumup",
+  "description": "Skills for SumUp payment integrations",
+  "owner": {
+    "name": "SumUp",
+    "email": "developers@sumup.com"
+  },
+  "plugins": [
+    {
+      "name": "sumup",
+      "source": "./",
+      "description": "Skills for SumUp payment integrations",
+      "version": "1.0.1",
+      "author": {
+        "name": "SumUp"
+      }
+    }
+  ]
+}

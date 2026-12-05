@@ -13,15 +13,15 @@ SumUp AI toolkit contains collections of SDKs for building AI-enhanced applicati
 
 ## Set up an AI coding assistant
 
-Install the [SumUp plugin](https://github.com/sumup/sumup-skills) to get payment integration skills and hosted MCP configuration. For Codex:
+Install the SumUp plugin to get payment integration skills and hosted MCP configuration. For Codex, run:
 
 ```sh
-codex plugin marketplace add sumup/sumup-skills
+codex plugin marketplace add sumup/sumup-ai
 codex plugin add sumup@sumup
 codex plugin list
 ```
 
-Start a new session and sign in with SumUp when prompted to use account tools. For Claude Code, Cursor, Gemini CLI, and Kiro instructions, see the [assistant setup guide](https://developer.sumup.com/tools/llms/setup/).
+Start a new session and sign in with SumUp when prompted to use account tools. See the [skill catalog and installation guide](docs/agent-skills.md) for standalone skills and setup in other clients.
 
 ## Model Context Protocol
 

@@ -1,0 +1,30 @@
+{
+  "name": "sumup",
+  "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
+  "version": "1.0.1",
+  "author": {
+    "name": "SumUp",
+    "email": "developers@sumup.com",
+    "url": "https://developer.sumup.com"
+  },
+  "homepage": "https://developer.sumup.com",
+  "privacyPolicyUrl": "https://www.sumup.com/privacy/",
+  "repository": "https://github.com/sumup/sumup-ai",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sumup",
+    "payments",
+    "checkout",
+    "terminal",
+    "online",
+    "api",
+    "sdk",
+    "card-present",
+    "card-not-present",
+    "upgrade",
+    "migration",
+    "debug",
+    "mcp",
+    "testing"
+  ]
+}
