@@ -4,6 +4,25 @@
 
 - **typescript:** update to latest sumup sdk ([679347e](https://github.com/sumup/sumup-ai/commit/679347ef045ad24bcaac3f4966a5ce80301a3b82))
 
+## [0.17.1](https://github.com/sumup/sumup-ai/compare/typescript-v0.17.0...typescript-v0.17.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* CHANGELOG.md linting ([b534982](https://github.com/sumup/sumup-ai/commit/b534982530260e5d82d0d2900af074072e5909db))
+* **deps:** restore OpenAI Agents without vulnerable tar ([#636](https://github.com/sumup/sumup-ai/issues/636)) ([9085dfc](https://github.com/sumup/sumup-ai/commit/9085dfc459612fe23259b156b7cc2216422703f6))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @rslib/core ([#610](https://github.com/sumup/sumup-ai/issues/610)) ([8175471](https://github.com/sumup/sumup-ai/commit/81754710fa7d073f5abe80c40a6321d32d2bfcc5))
+* **deps-dev:** bump @rstest/core from 0.12.0 to 0.12.6 in /typescript ([#611](https://github.com/sumup/sumup-ai/issues/611)) ([7656479](https://github.com/sumup/sumup-ai/commit/76564797f578f7f357e30d580f57fb34e6b172d2))
+* **deps-dev:** bump the tooling group across 1 directory with 3 updates ([#623](https://github.com/sumup/sumup-ai/issues/623)) ([6263b8d](https://github.com/sumup/sumup-ai/commit/6263b8d15f1b63ac0ad35376471ffb7ef9aa014a))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 in /typescript ([#625](https://github.com/sumup/sumup-ai/issues/625)) ([f8dcb64](https://github.com/sumup/sumup-ai/commit/f8dcb64089b3bf376351483d8ccc163f71c29a6a))
+* **deps:** bump the ai-runtime group across 1 directory with 3 updates ([#619](https://github.com/sumup/sumup-ai/issues/619)) ([8a41354](https://github.com/sumup/sumup-ai/commit/8a4135492efa11d4ec37302c80ad230c48b7e18e))
+* **deps:** bump the npm_and_yarn group across 1 directory with 2 updates ([#629](https://github.com/sumup/sumup-ai/issues/629)) ([afd530f](https://github.com/sumup/sumup-ai/commit/afd530fa5de2ee90ff0b811ccd0573a0ae8dc933))
+* **deps:** bump ws from 8.22.1 to 8.23.1 in /typescript ([#627](https://github.com/sumup/sumup-ai/issues/627)) ([2a03304](https://github.com/sumup/sumup-ai/commit/2a03304a0860e9fdab46d32d761d1dcde9f71677))
+
 ## [0.17.0](https://github.com/sumup/sumup-ai/compare/typescript-v0.16.1...typescript-v0.17.0) (2026-11-06)
 
 

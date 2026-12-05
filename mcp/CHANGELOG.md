@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.14.1](https://github.com/sumup/sumup-ai/compare/mcp-v0.14.0...mcp-v0.14.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* CHANGELOG.md linting ([b534982](https://github.com/sumup/sumup-ai/commit/b534982530260e5d82d0d2900af074072e5909db))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @rslib/core ([#609](https://github.com/sumup/sumup-ai/issues/609)) ([1953b01](https://github.com/sumup/sumup-ai/commit/1953b010d127101fc70948d3ad15712aa12c810c))
+* **deps-dev:** bump the tooling group across 1 directory with 2 updates ([#608](https://github.com/sumup/sumup-ai/issues/608)) ([e54fab7](https://github.com/sumup/sumup-ai/commit/e54fab782464890704751b32fa1cdd6b252065af))
+* **deps:** bump @sumup/agent-toolkit ([#613](https://github.com/sumup/sumup-ai/issues/613)) ([d3c6b5a](https://github.com/sumup/sumup-ai/commit/d3c6b5a937c549e867fd366c5bc4a95e3170bd72))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 in /mcp ([#626](https://github.com/sumup/sumup-ai/issues/626)) ([26e98d4](https://github.com/sumup/sumup-ai/commit/26e98d4986e322c2abc654e6569556d16a20de7d))
+* **deps:** bump node from 26.12.1-alpine to 26.13.1-alpine in /mcp ([#617](https://github.com/sumup/sumup-ai/issues/617)) ([d569acd](https://github.com/sumup/sumup-ai/commit/d569acdd89e5957acee589b98ac0c3d120229911))
+* **deps:** bump ws from 8.22.0 to 8.23.1 in /mcp ([#628](https://github.com/sumup/sumup-ai/issues/628)) ([11c6d42](https://github.com/sumup/sumup-ai/commit/11c6d425098bf0382e5d7ef6b2d504a126388e5d))
+
 ## [0.14.0](https://github.com/sumup/sumup-ai/compare/mcp-v0.13.0...mcp-v0.14.0) (2026-11-06)
 
 
