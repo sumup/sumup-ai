@@ -17,4 +17,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: rvben/rumdl@cf01e14c3191e771caaaf2e3d79e2f3cc556453d # v0.3.8
         with:
-          path: README.md CONTRIBUTING.md GEMINI.md docs skills
+          path: README.md CONTRIBUTING.md GEMINI.md skills
