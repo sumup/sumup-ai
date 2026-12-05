@@ -35,7 +35,7 @@ For MCP, `mcp.json` uses `streamable-http`, `.mcp.json` uses `http`, and Gemini 
 
 Install just, Python 3.9 or later, uv, Claude Code, and Go, then run `just verify`. It checks schemas, manifest consistency, plugin files, Claude manifests, and discovery exports. For manifest-only changes, run `just verify-agent-plugin`. CI also validates every skill with `skills-ref` and checks Markdown with rumdl.
 
-Use the [desktop verification checklist](docs/cursor-desktop-verification.md), including its [routing and scope probes](docs/cursor-desktop-verification.md#narrow-tasks-and-routing-probes), to check installation, OAuth, and actual agent behavior. Record what ran; static checks cannot prove that an agent selects or follows a skill correctly.
+For changes that affect the desktop experience, install the plugin in a fresh session and verify OAuth. Use focused prompts to check that the agent selects the expected skills and stays within the requested scope. Record the checks you ran.
 
 ### Keep Content Current
 
