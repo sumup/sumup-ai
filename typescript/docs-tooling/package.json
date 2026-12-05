@@ -1,0 +1,11 @@
+{
+  "name": "@sumup/agent-toolkit-docs-tooling",
+  "private": true,
+  "scripts": {
+    "build": "cd .. && typedoc"
+  },
+  "devDependencies": {
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3"
+  }
+}
