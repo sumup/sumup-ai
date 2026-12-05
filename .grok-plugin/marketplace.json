@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sumup",
-      "source": "providers/grok",
+      "source": "grok",
       "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
       "version": "1.0.1",
       "author": {

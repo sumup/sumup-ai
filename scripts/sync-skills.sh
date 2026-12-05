@@ -5,7 +5,7 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SKILLS_DIR="$REPO_ROOT/skills"
-GROK_SKILLS_DIR="$REPO_ROOT/providers/grok/skills"
+GROK_SKILLS_DIR="$REPO_ROOT/grok/skills"
 
 test -d "$SKILLS_DIR"
 test -f "$REPO_ROOT/plugin.json"
@@ -23,8 +23,8 @@ test -f "$REPO_ROOT/mcp.json"
 test -f "$REPO_ROOT/mcp_config.json"
 test -f "$REPO_ROOT/.antigravity-plugin/plugin.json"
 test -f "$REPO_ROOT/.grok-plugin/marketplace.json"
-test -f "$REPO_ROOT/providers/grok/.grok-plugin/plugin.json"
-test -f "$REPO_ROOT/providers/grok/.mcp.json"
+test -f "$REPO_ROOT/grok/.grok-plugin/plugin.json"
+test -f "$REPO_ROOT/grok/.mcp.json"
 
 if [[ "${1:-}" == "--write" ]]; then
   mkdir -p "$GROK_SKILLS_DIR"

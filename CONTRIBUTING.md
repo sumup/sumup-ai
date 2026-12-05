@@ -14,7 +14,7 @@
 
 The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the repository root. Kiro, VS Code, and GitHub Copilot CLI use this package. The root also carries native manifests for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Antigravity reads its account MCP connection from `mcp_config.json`.
 
-The Grok Build marketplace points to `providers/grok/`. This package uses the public documentation MCP server. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Grok copy and commit it with the source changes.
+The Grok Build marketplace points to `grok/`. This package uses the public documentation MCP server. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Grok copy and commit it with the source changes.
 
 ### Plugin Documentation
 
@@ -53,7 +53,7 @@ Bump the version in these files when releasing changes, so clients can refresh c
 - `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
 - `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`
 - `.antigravity-plugin/plugin.json`
-- `providers/grok/.grok-plugin/plugin.json` and `.grok-plugin/marketplace.json`
+- `grok/.grok-plugin/plugin.json` and `.grok-plugin/marketplace.json`
 - `gemini-extension.json`
 
 `.agents/plugins/marketplace.json` points to the plugin root and has no separate version. Run `just verify-agent-plugin` after updating release metadata.

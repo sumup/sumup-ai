@@ -60,7 +60,7 @@ For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp M
 ## Grok Build and public documentation
 
 ```bash
-grok plugin install 'sumup/sumup-ai#providers/grok'
+grok plugin install 'sumup/sumup-ai#grok'
 ```
 
 The Grok Build plugin connects to `https://developer.sumup.com/mcp` to list and read SumUp documentation. For merchant or transaction queries, use a client that can authorize the SumUp account server.
