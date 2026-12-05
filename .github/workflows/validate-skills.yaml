@@ -49,6 +49,7 @@ jobs:
           uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/plugin.schema.json plugin.json
           uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/mcp.schema.json mcp.json
           uvx check-jsonschema --schemafile https://antigravity.google/schemas/v1/plugin.json .antigravity-plugin/plugin.json
+          uvx check-jsonschema --schemafile https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json providers/copilot/plugin/manifest.json
 
       - name: Check plugin consistency
         run: python3 scripts/validate-plugins.py
@@ -57,6 +58,9 @@ jobs:
         run: |
           set -euo pipefail
           ./scripts/sync-skills.sh
+
+      - name: Build Microsoft 365 Copilot package
+        run: python3 scripts/package-copilot-plugin.py "$RUNNER_TEMP/sumup-copilot.zip"
 
       - name: Validate all skills
         run: |

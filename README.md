@@ -37,6 +37,16 @@ agy plugin install https://github.com/sumup/sumup-ai
 
 Use the plugin in Antigravity App, CLI, or IDE. Sign in with SumUp when prompted to use account tools.
 
+### Microsoft 365 Copilot Cowork
+
+From a Git checkout, build the upload package:
+
+```sh
+python3 scripts/package-copilot-plugin.py ../sumup-copilot.zip
+```
+
+The package includes the SumUp skills and the public documentation MCP server. Follow Microsoft's [Copilot Cowork plugin guide](https://learn.microsoft.com/en-us/copilot/cowork/cowork-manage-plugins) to install the ZIP.
+
 ### Other clients
 
 - **VS Code:** In the Copilot harness, open **Chat: Open Customizations**. Add `sumup/sumup-ai` as a marketplace and install `sumup`.

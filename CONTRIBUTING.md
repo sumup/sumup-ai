@@ -16,6 +16,8 @@ The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the reposi
 
 The Grok Build marketplace points to `providers/grok/`. This package uses the public documentation MCP server. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Grok copy and commit it with the source changes.
 
+The Microsoft 365 Copilot Cowork manifest and icons live in `providers/copilot/plugin/`. The packaging script adds the canonical skills and links to the online server SDK guides to meet Cowork's limit of 20 companion files per skill. Run `python3 scripts/package-copilot-plugin.py ../sumup-copilot.zip` from the checkout to build it.
+
 ### Plugin Documentation
 
 | Topic | References |
@@ -31,6 +33,7 @@ The Grok Build marketplace points to `providers/grok/`. This package uses the pu
 | Grok Build | [Plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
 | Kiro | [Power format](https://kiro.dev/docs/powers/create/) |
 | VS Code / GitHub Copilot | [Plugin authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |
+| Microsoft 365 Copilot Cowork | [Plugin package format](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development) |
 | Skill discovery | [Agent Skills Discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) |
 
 ### Validate Changes
@@ -54,6 +57,7 @@ Bump the version in these files when releasing changes, so clients can refresh c
 - `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`
 - `.antigravity-plugin/plugin.json`
 - `providers/grok/.grok-plugin/plugin.json` and `.grok-plugin/marketplace.json`
+- `providers/copilot/plugin/manifest.json`
 - `gemini-extension.json`
 
 `.agents/plugins/marketplace.json` points to the plugin root and has no separate version. Run `just verify-agent-plugin` after updating release metadata.

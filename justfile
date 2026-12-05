@@ -24,6 +24,7 @@ verify-agent-plugin:
   uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/plugin.schema.json plugin.json
   uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/mcp.schema.json mcp.json
   uvx check-jsonschema --schemafile https://antigravity.google/schemas/v1/plugin.json .antigravity-plugin/plugin.json
+  uvx check-jsonschema --schemafile https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json providers/copilot/plugin/manifest.json
   python3 scripts/validate-plugins.py
 
 # Verify the Cursor plugin payload contains the manifest and root skill files.

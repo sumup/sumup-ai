@@ -7,6 +7,7 @@ Run check-jsonschema separately for the portable Agent Plugins schemas.
 import json
 from pathlib import Path
 import re
+import struct
 import sys
 from urllib.parse import urlparse
 
@@ -168,6 +169,27 @@ def validate():
     for skill in skills:
         require(skill.is_dir() and (skill / "SKILL.md").is_file(),
                 f"Missing skill entry point: {skill.relative_to(ROOT)}")
+    copilot_root = Path("providers/copilot/plugin")
+    copilot = read(copilot_root / "manifest.json")
+    require(copilot["version"] == version and copilot["developer"]["name"] == portable["author"]["name"],
+            "Copilot package identity differs from plugin.json")
+    require(sorted(entry["folder"] for entry in copilot["agentSkills"]) ==
+            [skill.relative_to(ROOT).as_posix() for skill in skills],
+            "Copilot must reference all canonical skill folders")
+    connectors = copilot["agentConnectors"]
+    require(len(connectors) == 1 and connectors[0]["toolSource"]["remoteMcpServer"] == {
+        "mcpServerUrl": "https://developer.sumup.com/mcp",
+        "authorization": {"type": "None"},
+    }, "Copilot must use the public documentation MCP server")
+    for key, size in (("color", 192), ("outline", 32)):
+        icon = local_path((copilot_root / copilot["icons"][key]).as_posix())
+        png_header = icon.read_bytes()[:26]
+        require(png_header.startswith(b"\x89PNG\r\n\x1a\n") and len(png_header) == 26 and
+                struct.unpack(">II", png_header[16:24]) == (size, size),
+                f"{icon}: expected a {size}x{size} PNG")
+        if key == "outline":
+            require(png_header[25] in (4, 6), f"{icon}: expected an alpha channel")
+
     print(f"Plugin {name} {version}: manifests, MCP configurations, assets, and {len(skills)} skills agree")
 
 

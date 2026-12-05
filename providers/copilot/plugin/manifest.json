@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.1",
+  "id": "942dd9de-b927-5f56-9c14-edce9a328206",
+  "developer": {
+    "name": "SumUp",
+    "websiteUrl": "https://developer.sumup.com/",
+    "privacyUrl": "https://www.sumup.com/privacy/",
+    "termsOfUseUrl": "https://www.sumup.com/terms/"
+  },
+  "name": {
+    "short": "SumUp",
+    "full": "SumUp developer tools for Copilot Cowork"
+  },
+  "description": {
+    "short": "SumUp payment integration skills and developer documentation",
+    "full": "Build, test, upgrade, and debug SumUp payment integrations. Use the SumUp skills and documentation connector to find API references and integration guides."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#03010F",
+  "agentSkills": [
+    {
+      "folder": "skills/sumup"
+    },
+    {
+      "folder": "skills/sumup-best-practices"
+    },
+    {
+      "folder": "skills/sumup-debug"
+    },
+    {
+      "folder": "skills/sumup-mcp"
+    },
+    {
+      "folder": "skills/sumup-testing"
+    },
+    {
+      "folder": "skills/upgrade-sumup"
+    }
+  ],
+  "agentConnectors": [
+    {
+      "id": "sumup-docs",
+      "displayName": "SumUp Developer Documentation",
+      "description": "List and read public SumUp developer guides and API reference pages.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://developer.sumup.com/mcp",
+          "authorization": {
+            "type": "None"
+          }
+        }
+      }
+    }
+  ]
+}
