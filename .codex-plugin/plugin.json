@@ -1,6 +1,6 @@
 {
   "name": "sumup",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
   "author": {
     "name": "SumUp",
@@ -107,7 +107,7 @@
         "commerce_description": "This plugin provides developer integration guidance and OAuth-authorized account queries. It does not sell products or take payments through MCP. Payment integrations built with the skills run in the user's application through SumUp APIs and SDKs."
       },
       "publication": {
-        "release_notes": "Version 1.0.1 adds portable Agent Plugins packaging and refreshed client setup. It updates SumUp integration guidance for credential handling, checkout callbacks, payment and refund retries, sandbox testing, Tap-to-Pay, and Cloud API reader settings; simplifies skill routing and reference loading; and adds submission review cases and metadata validation."
+        "release_notes": "Initial public release of the SumUp plugin. Includes six skills for building, testing, troubleshooting, and upgrading SumUp payment integrations, plus the hosted SumUp MCP connection for authorized account queries."
       }
     }
   }
