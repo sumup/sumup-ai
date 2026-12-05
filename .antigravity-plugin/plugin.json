@@ -1,0 +1,32 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "sumup",
+  "version": "1.0.1",
+  "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
+  "author": {
+    "name": "SumUp",
+    "email": "developers@sumup.com",
+    "url": "https://developer.sumup.com"
+  },
+  "homepage": "https://developer.sumup.com",
+  "repository": "https://github.com/sumup/sumup-ai",
+  "license": "Apache-2.0",
+  "keywords": [
+    "sumup",
+    "payments",
+    "checkout",
+    "terminal",
+    "online",
+    "api",
+    "sdk",
+    "card-present",
+    "card-not-present",
+    "upgrade",
+    "migration",
+    "debug",
+    "mcp",
+    "testing"
+  ],
+  "displayName": "SumUp",
+  "logo": "assets/icon.png"
+}

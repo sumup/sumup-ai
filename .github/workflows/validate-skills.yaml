@@ -43,11 +43,12 @@ jobs:
           set -euo pipefail
           claude plugin validate .claude-plugin/plugin.json --strict
 
-      - name: Validate portable plugin schemas
+      - name: Validate plugin schemas
         run: |
           set -euo pipefail
           uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/plugin.schema.json plugin.json
           uvx check-jsonschema --schemafile https://agent-plugins.org/schemas/1.0.0/mcp.schema.json mcp.json
+          uvx check-jsonschema --schemafile https://antigravity.google/schemas/v1/plugin.json .antigravity-plugin/plugin.json
 
       - name: Check plugin consistency
         run: python3 scripts/validate-plugins.py
