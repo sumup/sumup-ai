@@ -17,7 +17,8 @@ type BuildObjectResult = {
   hasOnlyAdditionalProperties: boolean;
 };
 
-type SchemaToZodOptions = {
+export type SchemaToZodOptions = {
+  enumAliases?: ReadonlyMap<OpenAPIV3_1.SchemaObject, readonly string[]>;
   allowNullableAdditionalProperties?: boolean;
   passthroughObjects?: boolean;
   looseEmptyObject?: boolean;
@@ -47,7 +48,10 @@ export function schemaToZod(
   if (schema.enum && schema.enum.length > 0) {
     const allStrings = schema.enum.every((value) => typeof value === "string");
     if (allStrings) {
-      const values = (schema.enum as string[])
+      const values = [
+        ...schema.enum,
+        ...(options.enumAliases?.get(schema) ?? []),
+      ]
         .map((value) => JSON.stringify(value))
         .join(", ");
       return finalize(`z.enum([${values}])`, schema);
