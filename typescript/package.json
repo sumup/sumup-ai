@@ -53,7 +53,7 @@
   "dependencies": {
     "@langchain/core": "^1.5.1",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@openai/agents": "^0.21.0",
+    "@openai/agents": "^0.22.0",
     "@sumup/sdk": "^0.2.5",
     "ai": "^7.0.184",
     "zod": "^4.6.7"
