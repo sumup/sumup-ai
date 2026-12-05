@@ -46,13 +46,3 @@ Merge this into `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one p
 Complete authorization in Cursor's MCP settings.
 
 For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp MCP setup guide](https://developer.sumup.com/tools/llms/mcp-server/) and the client's current documentation. Use the client's actual configuration schema; field names differ between clients.
-
-## Local stdio connection
-
-For a local stdio server with API-key authentication:
-
-```bash
-SUMUP_API_KEY='sup_sk_...' npx -y @sumup/mcp
-```
-
-Keep the actual key in the client's private configuration or environment. It is not a credential for the hosted OAuth endpoint.

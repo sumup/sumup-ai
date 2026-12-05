@@ -1,31 +1,6 @@
 version: 2
 updates:
   - package-ecosystem: "npm"
-    directory: "/mcp"
-    open-pull-requests-limit: 5
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
-    groups:
-      tooling:
-        dependency-type: development
-        patterns:
-          - "@biomejs/biome"
-          - "@types/node"
-          - "ts-node"
-          - "typescript"
-      rslib:
-        dependency-type: development
-        patterns:
-          - "@rslib/core"
-          - "rsbuild-plugin-publint"
-      mcp-runtime:
-        dependency-type: production
-        patterns:
-          - "@modelcontextprotocol/sdk"
-          - "@sumup/agent-toolkit"
-  - package-ecosystem: "npm"
     directory: "/typescript"
     open-pull-requests-limit: 5
     schedule:
@@ -87,13 +62,6 @@ updates:
       release-actions:
         patterns:
           - "google-github-actions/release-please-action"
-  - package-ecosystem: "docker"
-    directory: "/mcp"
-    open-pull-requests-limit: 5
-    schedule:
-      interval: "weekly"
-    cooldown:
-      default-days: 7
   - package-ecosystem: "npm"
     directory: "/codegen"
     open-pull-requests-limit: 5

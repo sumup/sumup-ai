@@ -53,10 +53,6 @@
     }
   ],
   "packages": {
-    "mcp": {
-      "release-type": "node",
-      "component": "mcp"
-    },
     "typescript": {
       "release-type": "node",
       "component": "typescript",

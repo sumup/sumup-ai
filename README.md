@@ -25,15 +25,9 @@ Start a new session and sign in with SumUp when prompted to use account tools. S
 
 ## Model Context Protocol
 
-SumUp hosts a [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) server at `https://mcp.sumup.com/mcp`. Connect an OAuth-capable client and sign in with SumUp; hosted connections do not use SumUp API keys. For direct client configuration, see the [assistant setup guide](https://developer.sumup.com/tools/llms/setup/) or [sumup/sumup-mcp](https://github.com/sumup/sumup-mcp).
+Connect your [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) client to the hosted SumUp server at `https://mcp.sumup.com/mcp` and sign in with SumUp through OAuth. Follow the [assistant setup guide](https://developer.sumup.com/tools/llms/setup/) for your client.
 
-You can also run the SumUp MCP server locally with Node.js 22 or later and a SumUp API key:
-
-```sh
-SUMUP_API_KEY='sup_sk_...' npx -y @sumup/mcp
-```
-
-For more information, see [local MCP installation instructions](mcp/README.md#installation).
+The local `@sumup/mcp` server is deprecated. See how to [migrate an existing connection](mcp/README.md).
 
 ## Agent Toolkit
 
