@@ -8,14 +8,11 @@ license: Apache-2.0
 
 First determine whether the request is to use available tools or to configure a connection. If SumUp tools are already available, use them for the requested task; do not reinstall the plugin, add a duplicate server, or repeat setup instructions.
 
-## Connection choices
+## Connect to SumUp MCP
 
-| Connection | Authentication and requirements |
-| --- | --- |
-| Hosted `https://mcp.sumup.com/mcp` | Streamable HTTP with OAuth authorization through the client. A SumUp secret API key is not a valid Bearer token for this endpoint. |
-| Local `@sumup/mcp` process | stdio with `SUMUP_API_KEY`; Node.js 22 or later. Use when API-key authentication or a stdio-only client is required. |
+Connect to `https://mcp.sumup.com/mcp` over Streamable HTTP and sign in with SumUp through your client's OAuth flow.
 
-For a new setup, prefer the [packaged integration](https://developer.sumup.com/tools/llms/setup/) when the client supports it. Use its bundled connection if already installed. For direct configuration, read [client setup](references/client-setup.md) and only the section for the user's client and transport. Merge configuration with existing servers instead of replacing it.
+For a new setup, prefer the [packaged integration](https://developer.sumup.com/tools/llms/setup/) when the client supports it. Use its bundled connection if already installed. For direct configuration, read the relevant section of [client setup](references/client-setup.md). Merge configuration with existing servers instead of replacing it.
 
 Complete OAuth in the client's browser flow. Verify a new connection with a read-only request such as: "Use the SumUp MCP tools to show my merchant profile." Keep secret keys and tokens in private client configuration or the process environment.
 
@@ -26,7 +23,7 @@ When the client supports MCP resources, read the [documentation index](https://d
 ## Connection failures
 
 - **Unreachable server:** check the exact endpoint, transport, and outbound HTTPS access.
-- **Unauthorized or repeated login:** for hosted MCP, remove any manually configured API-key Bearer header and repeat OAuth; for local stdio, check the private `SUMUP_API_KEY` environment. Confirm the intended merchant account and required permissions.
+- **Unauthorized or repeated login:** remove any manually configured API-key Bearer header and repeat OAuth. Confirm the intended merchant account and required permissions.
 - **Missing tools:** inspect the active connection and client-supported capabilities, refresh it if needed, and report an absent capability instead of inventing a tool.
 
 ## Account operations
