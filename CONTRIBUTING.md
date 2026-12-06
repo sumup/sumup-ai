@@ -62,6 +62,14 @@ Bump the version in these files when releasing changes, so clients can refresh c
 
 Keep listing, review, and release information in `plugin.json` under `extensions.com.openai`. Mirror review and publication fields in `.codex-plugin/plugin.json`; its listing fields stay in the top-level `interface`. The portable metadata takes precedence over the compatibility manifest as a whole.
 
+Run the packaging script from the repository root to build the upload ZIP.
+
+```sh
+python3 scripts/package-openai-plugin.py sumup-chatgpt-plugin.zip
+```
+
+The build reads `.codex-plugin/submission-auth.json` and adds it to the packaged `mcp.json` under the SumUp server's `extensions.com.openai.auth` field. The root `mcp.json` follows the portable Agent Plugins schema.
+
 The packaged cases are proposed scenarios, not recorded test results. Before submitting:
 
 - Prepare a dedicated sandbox account with read access to merchant details, checkouts, transactions, and readers. Seed a checkout with reference `sumup-review-existing`; empty transaction and reader lists are valid.
@@ -72,4 +80,4 @@ The packaged cases are proposed scenarios, not recorded test results. Before sub
 
 Review cases use account queries. Taking payments through MCP is not supported; the skills help developers build payment integrations in their own applications.
 
-Include the root manifest, MCP configuration, skills, and referenced assets in the ZIP. Public submissions cannot include app references (`apps` / `.app.json`) or lifecycle hooks. Complete the dashboard's required attestations before submitting for review.
+Public submissions cannot include app references (`apps` / `.app.json`) or lifecycle hooks. Complete the dashboard's required attestations before submitting for review.
