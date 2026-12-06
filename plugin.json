@@ -32,12 +32,10 @@
 			"interface": {
 				"displayName": "SumUp",
 				"shortDescription": "SumUp payments and MCP",
-				"longDescription": "Build, test, upgrade, and debug SumUp online and in-person payment integrations. Includes six agent skills and a SumUp MCP connection for authorized merchant, checkout, transaction, and reader queries. Skills work without an account; account tools require SumUp OAuth authorization and permissions. Taking payments through MCP is not supported.",
+				"longDescription": "Build, test, upgrade, and debug SumUp online and in-person payment integrations. Includes six agent skills and a SumUp MCP connection for authorized merchant, checkout, transaction, and reader queries.",
 				"developerName": "SumUp",
 				"category": "Developer Tools",
-				"capabilities": [
-					"Interactive"
-				],
+				"capabilities": ["Interactive"],
 				"websiteURL": "https://developer.sumup.com/",
 				"privacyPolicyURL": "https://www.sumup.com/privacy/",
 				"termsOfServiceURL": "https://www.sumup.com/terms/",

@@ -14,7 +14,7 @@
 
 The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the repository root. Kiro, VS Code, and GitHub Copilot CLI use this package. The root also carries native manifests for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Antigravity reads its account MCP connection from `mcp_config.json`.
 
-The Grok Build marketplace points to `grok/`. This package uses the public documentation MCP server. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Grok copy and commit it with the source changes.
+The Grok Build Agents Window imports the repository root through `.cursor-plugin/marketplace.json`. The Terminal UI marketplace uses `.grok-plugin/marketplace.json` and points to `grok/`. Both packages use the hosted SumUp MCP server with OAuth. After editing `skills/`, run `./scripts/sync-skills.sh --write` to regenerate the Terminal UI copy and commit it with the source changes.
 
 ### Plugin Documentation
 
@@ -28,7 +28,7 @@ The Grok Build marketplace points to `grok/`. This package uses the public docum
 | Cursor | [Plugin reference](https://cursor.com/docs/reference/plugins) |
 | Gemini CLI | [Extension reference](https://geminicli.com/docs/extensions/reference/), [releases](https://geminicli.com/docs/extensions/releasing/) |
 | Google Antigravity | [Plugin authoring](https://antigravity.google/docs/build-plugins/) |
-| Grok Build | [Plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
+| Grok Build | [Agents Window plugin reference](https://docs.grok.com/build/agents-window/reference/plugins), [Terminal UI plugins and marketplaces](https://docs.grok.com/build/features/skills-plugins-marketplaces) |
 | Kiro | [Power format](https://kiro.dev/docs/powers/create/) |
 | VS Code / GitHub Copilot | [Plugin authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) |
 | Skill discovery | [Agent Skills Discovery RFC](https://github.com/cloudflare/agent-skills-discovery-rfc) |

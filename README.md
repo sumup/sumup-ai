@@ -48,11 +48,17 @@ Start a new Gemini CLI session and run `/mcp auth sumup` to sign in.
 
 ### Grok Build
 
+**Agents Window.** Import `https://github.com/sumup/sumup-ai` into a team marketplace under **Dashboard → Plugins & MCPs**. Install **SumUp** from **Customize** and sign in when prompted. See the [Grok Build plugin guide](https://docs.grok.com/build/agents-window/plugins#add-a-team-marketplace).
+
+**Terminal UI.** Install the plugin from the `grok/` directory.
+
 ```sh
-grok plugin install 'sumup/sumup-ai#grok'
+grok plugin install 'sumup/sumup-ai#grok' --trust
 ```
 
-The Grok Build plugin includes SumUp skills and the public documentation MCP server at `https://developer.sumup.com/mcp`.
+Start a new session, open `/mcps`, select the SumUp server, and press `i` to sign in through your browser.
+
+Both installs bundle SumUp skills and connect to `https://mcp.sumup.com/mcp` through OAuth. To verify the connection, ask “Use the SumUp MCP tools to show my merchant profile.”
 
 ### Google Antigravity
 

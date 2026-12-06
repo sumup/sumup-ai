@@ -45,6 +45,16 @@ Merge this into `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one p
 
 Complete authorization in Cursor's MCP settings.
 
+### Grok Build
+
+In the Agents Window, select the bundled SumUp server in **Customize** and complete browser sign-in. If the plugin is absent, add a remote MCP server in **Customize** with the hosted URL above.
+
+In the Terminal UI, open `/mcps`, select the bundled SumUp server, and press `i` to authenticate. For a direct connection without the plugin, configure the server first:
+
+```bash
+grok mcp add --transport http sumup https://mcp.sumup.com/mcp
+```
+
 ### Google Antigravity
 
 ```bash
@@ -56,11 +66,3 @@ Open the bundled SumUp MCP server and sign in through the browser in Antigravity
 ### Other clients
 
 For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp MCP setup guide](https://developer.sumup.com/tools/llms/mcp-server/) and the client's current documentation. Use the client's actual configuration schema; field names differ between clients.
-
-## Grok Build and public documentation
-
-```bash
-grok plugin install 'sumup/sumup-ai#grok'
-```
-
-The Grok Build plugin connects to `https://developer.sumup.com/mcp` to list and read SumUp documentation. For merchant or transaction queries, use a client that can authorize the SumUp account server.
