@@ -68,12 +68,20 @@ agy plugin install https://github.com/sumup/sumup-ai
 
 Use the plugin in Antigravity App, CLI, or IDE. Sign in with SumUp when prompted to use account tools.
 
+### GitHub Copilot CLI
+
+```sh
+copilot plugin marketplace add sumup/sumup-ai
+copilot plugin install sumup@sumup
+```
+
+For a direct install, run `copilot plugin install sumup/sumup-ai`.
+
 ### Agent Plugins clients
 
 Use `https://github.com/sumup/sumup-ai` with the repository root as the plugin directory in clients that support [Agent Plugins](https://agent-plugins.org/).
 
 - In **VS Code**, run **Chat: Open Customizations** in the Copilot harness. Add `sumup/sumup-ai` as a marketplace and install `sumup`.
-- In **GitHub Copilot CLI**, run `copilot plugin install sumup/sumup-ai`.
 - In **Kiro**, open **Powers**, choose **Add Custom Power**, and import `https://github.com/sumup/sumup-ai`.
 
 ## Install standalone skills
