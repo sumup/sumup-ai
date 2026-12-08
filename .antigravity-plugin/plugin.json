@@ -28,5 +28,10 @@
     "testing"
   ],
   "displayName": "SumUp",
-  "logo": "assets/icon.png"
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "Which sales came in today?",
+    "Did my latest online checkout go through?",
+    "How can I take payments on my website?"
+  ]
 }

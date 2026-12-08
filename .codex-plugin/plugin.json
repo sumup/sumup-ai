@@ -41,9 +41,9 @@
     "privacyPolicyURL": "https://www.sumup.com/privacy/",
     "termsOfServiceURL": "https://www.sumup.com/terms/",
     "defaultPrompt": [
-      "Implement a SumUp Card Widget checkout.",
-      "Debug a SumUp checkout callback failure.",
-      "Create a SumUp sandbox test plan."
+      "Which sales came in today?",
+      "Did my latest online checkout go through?",
+      "How can I take payments on my website?"
     ],
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png",
