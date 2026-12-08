@@ -1,7 +1,7 @@
 {
   "name": "sumup",
   "version": "1.0.0",
-  "description": "Skills and MCP configuration for building SumUp payment integrations",
+  "description": "Run your business with SumUp",
   "license": "Apache-2.0",
   "mcpServers": {
     "sumup": {

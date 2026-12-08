@@ -1,6 +1,6 @@
 {
   "name": "sumup",
-  "description": "Skills for SumUp payment integrations",
+  "description": "Run your business with SumUp",
   "owner": {
     "name": "SumUp",
     "email": "developers@sumup.com"
@@ -9,7 +9,7 @@
     {
       "name": "sumup",
       "source": "./",
-      "description": "Skills for SumUp payment integrations",
+      "description": "Run your business with SumUp",
       "version": "1.0.0",
       "author": {
         "name": "SumUp"

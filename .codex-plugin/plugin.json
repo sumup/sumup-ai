@@ -1,7 +1,7 @@
 {
   "name": "sumup",
   "version": "1.0.0",
-  "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
+  "description": "Build, test, and troubleshoot SumUp payments for online checkout and card readers.",
   "author": {
     "name": "SumUp",
     "email": "developers@sumup.com",
@@ -30,8 +30,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SumUp",
-    "shortDescription": "SumUp payments and MCP",
-    "longDescription": "Build, test, upgrade, and debug SumUp online and in-person payment integrations. Includes six agent skills and a SumUp MCP connection for authorized merchant, checkout, transaction, and reader queries.",
+    "shortDescription": "Run your business with SumUp",
+    "longDescription": "Bring your SumUp account into your AI assistant and get answers about your business as questions come up. Find a past payment, see whether a customer completed an online checkout, or check which card readers are linked to your account. Setting up something new? Get help choosing how to accept payments on your website, in your app, or at your point of sale, then build and test your integration with SumUp.",
     "developerName": "SumUp",
     "category": "Developer Tools",
     "capabilities": [

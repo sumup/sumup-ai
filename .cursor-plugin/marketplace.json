@@ -1,6 +1,6 @@
 {
   "name": "sumup",
-  "description": "Skills for SumUp payment integrations",
+  "description": "Build, test, and troubleshoot SumUp payments for online checkout and card readers.",
   "owner": {
     "name": "SumUp",
     "email": "developers@sumup.com"
@@ -9,7 +9,7 @@
     {
       "name": "sumup",
       "source": "./",
-      "description": "Skills for SumUp payment integrations",
+      "description": "Build, test, and troubleshoot SumUp payments for online checkout and card readers.",
       "version": "1.0.0",
       "logo": "assets/logo.png",
       "author": {

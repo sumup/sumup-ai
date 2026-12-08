@@ -8,7 +8,7 @@
     {
       "name": "sumup",
       "source": "grok",
-      "description": "Skills for SumUp payment integrations across terminal and online checkout flows",
+      "description": "Build, test, and troubleshoot SumUp payments for online checkout and card readers.",
       "version": "1.0.0",
       "author": {
         "name": "SumUp"

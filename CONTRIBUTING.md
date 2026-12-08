@@ -10,7 +10,7 @@
 
 - Edit skills under `skills/`. Describe when each skill applies, keep its instructions concise, and put detailed setup or scenarios in `references/`.
 - Keep each skill usable on its own. Preserve payment and credential safeguards, and match the workflow to the user's request.
-- Keep shared metadata in the client manifests consistent with root `plugin.json`.
+- Keep shared metadata in the client manifests consistent with root `plugin.json`. Tailor descriptions to the audience for each client and keep the OpenAI listing fields in sync across both manifests.
 
 The portable package uses `plugin.json`, `mcp.json`, and `skills/` at the repository root. Kiro, VS Code, and GitHub Copilot CLI use this package. The root also carries native manifests for Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Antigravity reads its account MCP connection from `mcp_config.json`.
 

@@ -100,9 +100,10 @@ def validate():
         "grok/.grok-plugin/plugin.json",
     ):
         manifest = read(path)
-        for key in ("name", "version", "description", "author", "homepage",
+        for key in ("name", "version", "author", "homepage",
                     "repository", "license", "keywords"):
             require(manifest[key] == portable[key], f"{path}: {key} differs from plugin.json")
+        nonempty_text(manifest["description"], f"{path}: description")
         if "skills" in manifest:
             require(local_path(manifest["skills"]) == ROOT / "skills",
                     f"{path}: skills must point to the canonical skills directory")
