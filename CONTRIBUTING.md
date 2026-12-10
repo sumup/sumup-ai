@@ -39,6 +39,10 @@ Install just, Python 3.9 or later, uv, Claude Code, and Go, then run `just verif
 
 For changes that affect the desktop experience, install the plugin in a fresh session and verify OAuth. Use focused prompts to check that the agent selects the expected skills and stays within the requested scope. Record the checks you ran.
 
+For changes to skill descriptions or layout, run the [Codex skill routing evaluations](evals/skill-routing/README.md).
+
+For changes to payment guidance, use the [payment-flow evaluations](evals/payment-flows/README.md) to check agent-generated Hosted Checkout and Solo Cloud API handlers against simulated SumUp responses.
+
 ### Keep Content Current
 
 Check the [SumUp documentation index](https://developer.sumup.com/llms.txt), [API reference index](https://developer.sumup.com/api/llms.txt), and [OpenAPI contract](https://developer.sumup.com/openapi.json). Compare `sumup-developer` documentation and changelog changes since the affected skill last changed. Distinguish published guidance from drafts and uncommitted work. Verify SDK examples against the relevant version.
