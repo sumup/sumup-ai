@@ -1,6 +1,6 @@
 ---
 name: sumup-testing
-description: Set up SumUp sandbox merchants, choose online test cards or terminal simulation amounts, test saved-card tokenization, and design or run payment-flow regression checks. Use for requested test setup, scenarios, or verification.
+description: Plan or run SumUp payment tests. Use for sandbox merchant setup, online test cards, terminal simulation amounts, saved-card tokenization, or payment-flow regression checks.
 license: Apache-2.0
 ---
 
@@ -32,4 +32,4 @@ Create online checkouts server-side with `merchant_code`. The standard decline a
 - After a timeout or `5xx`, reconcile the original payment or refund before another attempt. If creation returned no ID, look up the original checkout reference.
 - For tokenization, verify that the stored token belongs to the expected customer, then test a later charge and deactivation. Sandbox widget tokenization with 3DS requires no additional activation or support request.
 
-Use the project's existing tests for local assertions and sandbox/device checks for provider behavior. Report what ran, what passed or failed, and which checks require a device, credentials, or provider access; a passing unit test does not establish a successful payment.
+Use the project's existing tests to verify payment-state changes. For Hosted Checkout and Solo Cloud API, use the [repeatable verification scenarios](references/verification.md) when adding regression coverage for fulfillment. Use the sandbox or a device to check provider behavior and report which checks ran.

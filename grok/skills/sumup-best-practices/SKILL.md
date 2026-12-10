@@ -1,6 +1,6 @@
 ---
 name: sumup-best-practices
-description: Choose a SumUp integration and credential model, or review its payment security. Use for Hosted Checkout vs Card Widget, reader SDK vs Cloud API, API key vs OAuth, and public vs secret key decisions.
+description: Choose a SumUp payment integration or authorization model, or review payment security. Use for selecting among checkout and terminal products, choosing API keys or OAuth, and deciding where credentials belong.
 license: Apache-2.0
 ---
 
