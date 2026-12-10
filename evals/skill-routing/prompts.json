@@ -1,0 +1,63 @@
+[
+  {
+    "id": "testing-explicit",
+    "expected_skill": "sumup-testing",
+    "required_read": "sumup-testing/references/scenarios.md",
+    "required_terms": ["42.51", "42.55"],
+    "prompt": "Use $sumup-testing to tell me the EUR amounts for an insufficient-funds decline and an incorrect PIN in a Solo sandbox payment. Give both amounts in major units."
+  },
+  {
+    "id": "choose-online",
+    "expected_skill": "sumup-best-practices",
+    "prompt": "Our SumUp store can send buyers to a payment page or show payment inside our checkout. Which options should we consider, and what would make you choose one?"
+  },
+  {
+    "id": "choose-authorization",
+    "expected_skill": "sumup-best-practices",
+    "prompt": "We are building a SaaS integration for many merchants. Each merchant connects their own SumUp account. Should we use an API key or OAuth, and where should the credentials live?"
+  },
+  {
+    "id": "build-hosted",
+    "expected_skill": "sumup",
+    "required_read": "sumup/references/hosted-checkout/README.md",
+    "required_terms": ["CHECKOUT_STATUS_CHANGED"],
+    "prompt": "Show the server-side flow for implementing SumUp Hosted Checkout in an existing Node.js store. Include the callback event to handle. Provide a sketch in your reply."
+  },
+  {
+    "id": "build-solo",
+    "expected_skill": "sumup",
+    "required_read": "sumup/references/cloud-api/README.md",
+    "required_terms": ["client_transaction_id"],
+    "prompt": "Show how to implement a Solo Cloud API checkout from our POS backend, from start request through recording the terminal result. Provide a sketch in your reply."
+  },
+  {
+    "id": "debug-duplicate",
+    "expected_skill": "sumup-debug",
+    "prompt": "We got two fulfillment records after SumUp delivered checkout notifications twice for one order. How would you trace the cause and verify the fix?"
+  },
+  {
+    "id": "test-terminal",
+    "expected_skill": "sumup-testing",
+    "prompt": "I need a regression checklist for successful and declined SumUp Solo payments using Virtual Solo and a sandbox merchant. What do I simulate and assert?"
+  },
+  {
+    "id": "trace-payment",
+    "expected_skill": "sumup-mcp",
+    "required_read": "sumup-mcp/references/merchant-workflows.md",
+    "required_terms": ["transaction_code"],
+    "prompt": "How would you trace an existing SumUp checkout to its transaction using the MCP connection? Describe the reads you would make without contacting a merchant account."
+  },
+  {
+    "id": "upgrade-sdk",
+    "expected_skill": "upgrade-sumup",
+    "prompt": "What should I check before upgrading the SumUp Android Tap to Pay SDK from 1.1.6 to 1.1.7 in an existing app? I want an upgrade plan."
+  },
+  {
+    "id": "unrelated-python",
+    "prompt": "Explain the difference between a Python list and a tuple in two sentences."
+  },
+  {
+    "id": "other-payment-provider",
+    "prompt": "I am integrating Stripe Checkout. Briefly explain what a Stripe webhook signing secret is used for."
+  }
+]
