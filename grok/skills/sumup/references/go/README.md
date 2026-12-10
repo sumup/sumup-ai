@@ -8,15 +8,15 @@ Use `github.com/sumup/sumup-go`.
 ## Card-present: Cloud API checkout
 
 ```go
-checkout, err := client.Readers.CreateCheckout(ctx, merchantCode, readerID, sumup.CreateCheckoutRequest{
-	TotalAmount: sumup.CreateCheckoutRequestTotalAmount{Currency: "EUR", MinorUnit: 2, Value: 1500},
+checkout, err := client.Readers.Checkouts.Create(ctx, merchantCode, readerID, sumup.ReaderCheckoutsCreateParams{
+	TotalAmount: sumup.CreateReaderCheckoutRequestTotalAmount{Currency: "EUR", Value: 1500},
 })
 ```
 
 ## Card-present: terminate checkout
 
 ```go
-err := client.Readers.TerminateCheckout(ctx, merchantCode, readerID)
+err := client.Readers.Checkouts.Terminate(ctx, merchantCode, readerID)
 ```
 
 ## Online: create checkout

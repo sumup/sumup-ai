@@ -35,7 +35,7 @@
 - Authorization for APIs:
   - API key for single-merchant integrations.
   - OAuth 2.0 for multi-merchant/delegated integrations.
-- For card-present integrations, create Affiliate Key and match app ID / bundle ID to key setup.
+- If the integration requires an Affiliate Key, match it to the app ID or bundle ID.
 - Keep credentials secure; never expose a secret key or client secret in public/client code. Supported client checkout SDKs use public `sup_pk_` merchant keys.
 - Ensure payment currency matches merchant account currency for checkout calls.
 
@@ -79,7 +79,7 @@ Important constraints:
 
 - Reader must be online.
 - One accepted checkout locks the reader for a short start window.
-- Include affiliate metadata in reader checkout request.
+- To attribute payments to your integration, include `app_id` and `key` in the optional `affiliate` object.
 - Transaction operations are asynchronous.
 
 ### C. Payment Switch

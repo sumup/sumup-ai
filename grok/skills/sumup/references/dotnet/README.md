@@ -20,7 +20,7 @@ var checkout = await client.Checkouts.CreateAsync(new CheckoutCreateRequest
 ## Card-present: Cloud API checkout
 
 ```csharp
-var readerCheckout = await client.Readers.CreateCheckoutAsync(
+var readerCheckout = await client.Readers.Checkouts.CreateAsync(
     merchantCode,
     readerId,
     new CreateReaderCheckoutRequest
@@ -28,7 +28,6 @@ var readerCheckout = await client.Readers.CreateCheckoutAsync(
         TotalAmount = new CreateReaderCheckoutRequestTotalAmount
         {
             Currency = "EUR",
-            MinorUnit = 2,
             Value = 1500,
         },
     });

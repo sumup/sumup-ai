@@ -8,7 +8,7 @@ Use `com.sumup:sumup-sdk`.
 ## Online: create checkout
 
 ```java
-var checkout = client.checkouts().createCheckout(
+var checkout = client.checkouts().create(
     CheckoutCreateRequest.builder()
         .merchantCode(System.getenv("SUMUP_MERCHANT_CODE"))
         .amount(15.0f)
@@ -21,11 +21,14 @@ var checkout = client.checkouts().createCheckout(
 ## Card-present: Cloud API checkout
 
 ```java
-var checkout = client.readers().createReaderCheckout(
+import com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequest;
+import com.sumup.sdk.models.readers.checkouts.CreateReaderCheckoutRequestTotalAmount;
+
+var checkout = client.readers().checkouts().create(
     merchantCode,
     readerId,
     CreateReaderCheckoutRequest.builder()
-        .totalAmount(Money.builder().currency("EUR").minorUnit(2L).value(1500L).build())
+        .totalAmount(CreateReaderCheckoutRequestTotalAmount.builder().currency("EUR").value(1500L).build())
         .build()
 );
 ```

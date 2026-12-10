@@ -22,7 +22,7 @@ Check the linked current guide when its data or SDK requirements differ from the
 
 Use sandbox merchants and credentials for simulated payments. Confirm the merchant selected by the actual app/API credential; switching merchants in the Dashboard alone does not switch SDK login. Keep secrets and raw card data out of logs. Store checkout/transaction IDs and attempt references for reconciliation.
 
-Create online checkouts server-side with `merchant_code`. The standard decline amount is `11.00` in the documented flow's units; Cloud API represents `11.00 EUR` as `{ "currency": "EUR", "minor_unit": 2, "value": 1100 }`. Creating a checkout alone does not complete a payment.
+Create online checkouts server-side with `merchant_code`. The standard decline amount is `11.00` in the documented flow's units; Cloud API represents `11.00 EUR` as `{ "currency": "EUR", "value": 1100 }`. Creating a checkout alone does not complete a payment.
 
 ## Verify the affected outcomes
 

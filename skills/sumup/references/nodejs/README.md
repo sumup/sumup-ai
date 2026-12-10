@@ -21,8 +21,8 @@ const checkout = await client.checkouts.create({
 ## Card-present: Cloud API checkout on Solo
 
 ```ts
-await client.readers.createCheckout(merchantCode, readerId, {
-  total_amount: { currency: "EUR", minor_unit: 2, value: 1500 },
+await client.readers.checkouts.create(merchantCode, readerId, {
+  total_amount: { currency: "EUR", value: 1500 },
 });
 ```
 

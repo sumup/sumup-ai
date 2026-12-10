@@ -19,15 +19,12 @@ curl -X POST \
   -H "Authorization: Bearer $SUMUP_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{
-    "total_amount": { "currency": "EUR", "minor_unit": 2, "value": 1500 },
-    "affiliate": {
-      "key": "YOUR_AFFILIATE_KEY",
-      "app_id": "com.example.pos",
-      "foreign_transaction_id": "order-1001-attempt-1"
-    },
+    "total_amount": { "currency": "EUR", "value": 1500 },
     "return_url": "https://example.com/sumup/webhook"
   }'
 ```
+
+For partner attribution, include `app_id` and `key` in the optional `affiliate` object. See [Affiliate Keys](https://developer.sumup.com/tools/authorization/affiliate-keys/#example-usage).
 
 The reader must be online. Checkout acceptance starts an asynchronous operation; it is not payment confirmation. Store `data.client_transaction_id` with the order before awaiting its result.
 

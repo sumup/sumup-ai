@@ -33,7 +33,7 @@ Follow [in-person payment testing](https://developer.sumup.com/terminal-payments
 - Authenticate the actual sandbox merchant in the app or API; selecting it in the Dashboard alone does not switch SDK login. For native login, use a managed sandbox user or set the sandbox merchant as the user's default before login.
 - Physical-reader tests use a supported physical card. Online test card numbers are not needed; the amount determines the simulated result after the card is read.
 - Use `10.00 EUR` for success, `11.00 EUR` for a decline, `42.51 EUR` for insufficient funds, `42.55 EUR` for incorrect PIN, and `42.91 EUR` for a simulated timeout.
-- Cloud API uses minor units: `42.51 EUR` is `{ "currency": "EUR", "minor_unit": 2, "value": 4251 }`. Wait for the final transaction result; checkout acceptance is not success.
+- Cloud API uses minor units: `42.51 EUR` is `{ "currency": "EUR", "value": 4251 }`. Wait for the final transaction result; checkout acceptance is not success.
 - Use [Virtual Solo](https://virtual-solo.sumup.com/) when a physical reader is unavailable, then validate hardware-specific behavior separately. Simulated failure amounts do not test actual reader disconnection or connectivity loss.
 
 ## Tokenization tests

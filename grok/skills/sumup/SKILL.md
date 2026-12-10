@@ -35,7 +35,7 @@ Open the references needed for the task; a flow may need both a channel guide an
 - Create online checkouts on the backend. Keep secret `sup_sk_` keys and OAuth client secrets there; supported frontend checkout SDKs use public `sup_pk_` merchant keys.
 - Prefer supported hosted, widget, or SDK payment collection over introducing raw-card handling. Swift Checkout is a browser JavaScript SDK, not a native iOS SDK.
 - Use API keys for the merchant that owns them and OAuth for delegated merchant access. Verify the selected endpoint's permissions and the credential's merchant context.
-- For terminal flows, supply the required Affiliate Key and matching app identifier. Android Tap-to-Pay requires its separate SDK and affiliate metadata.
+- Supply the Affiliate Key and matching app identifier when the integration requires them. Cloud API accepts affiliate metadata for partner attribution. Android Tap-to-Pay requires its separate SDK and affiliate metadata.
 - Persist payment-attempt references and returned IDs before processing results. Give a confirmed new attempt its own reference; `checkout_reference` does not replace duplicate-payment checks.
 - For online orders, retrieve the expected checkout and require `status: "PAID"`, matching merchant, reference, amount, and currency before fulfillment. A redirect or client callback is not payment proof.
 - Cloud API checkout acceptance is asynchronous. Correlate its `client_transaction_id` and reconcile the final transaction result.

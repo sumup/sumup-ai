@@ -8,41 +8,27 @@ Use the `sumup` crate.
 ## Online: create checkout
 
 ```rust
-let checkout = client.checkouts().create(Some(CheckoutCreateRequest {
-    merchant_code,
-    amount: 15.,
-    currency: Currency::EUR,
-    checkout_reference: "order-1001".into(),
-    description: None,
-    return_url: None,
-    customer_id: None,
-    purpose: None,
-    id: None,
-    status: None,
-    date: None,
-    valid_until: None,
-    transactions: None,
-    redirect_url: None,
-})).await?;
+use sumup::resources::{checkouts::CreateRequest, Currency};
+
+let checkout = client.checkouts().create(
+    CreateRequest::builder()
+        .merchant_code(merchant_code)
+        .amount(15.0)
+        .currency(Currency::EUR)
+        .checkout_reference("order-1001")
+        .build(),
+).await?;
 ```
 
 ## Card-present: Cloud API checkout
 
 ```rust
-let checkout = client.readers().create_checkout(
-    &merchant_code,
-    &reader_id,
-    CreateReaderCheckoutRequest {
-        total_amount: Money { currency: "EUR".into(), minor_unit: 2, value: 1_500 },
-        affiliate: None,
-        card_type: None,
-        description: None,
-        installments: None,
-        return_url: None,
-        tip_rates: None,
-        tip_timeout: None,
-    },
-).await?;
+use sumup::resources::readers::checkouts::{CreateRequest, CreateRequestTotalAmount};
+
+let body = CreateRequest::builder()
+    .total_amount(CreateRequestTotalAmount::builder().currency("EUR").value(1_500).build())
+    .build();
+let checkout = client.readers().checkouts().create(&merchant_code, &reader_id, body).await?;
 ```
 
 ## Reading Order

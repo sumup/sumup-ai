@@ -8,7 +8,7 @@ Use `sumup/sumup-php`.
 ## Online: create checkout
 
 ```php
-$checkout = $sumup->checkouts->create([
+$checkout = $sumup->checkouts()->create([
     'merchant_code' => getenv('SUMUP_MERCHANT_CODE'),
     'amount' => 15.0,
     'currency' => 'EUR',
@@ -19,11 +19,11 @@ $checkout = $sumup->checkouts->create([
 ## Card-present: Cloud API checkout
 
 ```php
-$checkout = $sumup->readers->createCheckout(
+$checkout = $sumup->readers()->checkouts()->create(
   $merchantCode,
   $readerId,
   [
-    'total_amount' => ['currency' => 'EUR', 'minor_unit' => 2, 'value' => 1500]
+    'total_amount' => ['currency' => 'EUR', 'value' => 1500],
   ]
 );
 ```
