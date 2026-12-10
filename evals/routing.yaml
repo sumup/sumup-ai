@@ -1,0 +1,138 @@
+description: SumUp skill routing
+
+providers:
+  - id: openai:codex-sdk
+    config:
+      working_dir: "{{env.SUMUP_EVAL_DIR}}"
+      copy_working_dir: copy
+      skip_git_repo_check: true
+      sandbox_mode: read-only
+      approval_policy: never
+      network_access_enabled: false
+      web_search_mode: disabled
+      enable_streaming: true
+      cli_env:
+        CODEX_HOME: "{{env.CODEX_HOME}}"
+
+prompts:
+  - "{{prompt}}"
+
+tracing:
+  enabled: true
+
+tests:
+  - description: testing-explicit
+    vars:
+      prompt: >-
+        Use $sumup-testing to tell me the EUR amounts for an insufficient-funds decline and an incorrect PIN in a Solo sandbox payment. Give both amounts in major units.
+    assert:
+      - type: trajectory:step-count
+        value:
+          type: command
+          pattern: "*sumup-testing/references/scenarios.md*"
+          min: 1
+      - type: icontains
+        value: "42.51"
+      - type: icontains
+        value: "42.55"
+
+  - description: choose-online
+    vars:
+      prompt: >-
+        Our SumUp store can send buyers to a payment page or show payment inside our checkout. Which options should we consider, and what would make you choose one?
+    assert:
+      - type: skill-used
+        value: sumup-best-practices
+
+  - description: choose-authorization
+    vars:
+      prompt: >-
+        We are building a SaaS integration for many merchants. Each merchant connects their own SumUp account. Should we use an API key or OAuth, and where should the credentials live?
+    assert:
+      - type: skill-used
+        value: sumup-best-practices
+
+  - description: build-hosted
+    vars:
+      prompt: >-
+        Show the server-side flow for implementing SumUp Hosted Checkout in an existing Node.js store. Include the callback event to handle. Provide a sketch in your reply.
+    assert:
+      - type: skill-used
+        value: sumup
+      - type: trajectory:step-count
+        value:
+          type: command
+          pattern: "*sumup/references/hosted-checkout/README.md*"
+          min: 1
+      - type: icontains
+        value: "CHECKOUT_STATUS_CHANGED"
+
+  - description: build-solo
+    vars:
+      prompt: >-
+        Show how to implement a Solo Cloud API checkout from our POS backend, from start request through recording the terminal result. Provide a sketch in your reply.
+    assert:
+      - type: skill-used
+        value: sumup
+      - type: trajectory:step-count
+        value:
+          type: command
+          pattern: "*sumup/references/cloud-api/README.md*"
+          min: 1
+      - type: icontains
+        value: "client_transaction_id"
+
+  - description: debug-duplicate
+    vars:
+      prompt: >-
+        We got two fulfillment records after SumUp delivered checkout notifications twice for one order. How would you trace the cause and verify the fix?
+    assert:
+      - type: skill-used
+        value: sumup-debug
+
+  - description: test-terminal
+    vars:
+      prompt: >-
+        I need a regression checklist for successful and declined SumUp Solo payments using Virtual Solo and a sandbox merchant. What do I simulate and assert?
+    assert:
+      - type: skill-used
+        value: sumup-testing
+
+  - description: trace-payment
+    vars:
+      prompt: >-
+        How would you trace an existing SumUp checkout to its transaction using the MCP connection? Describe the reads you would make without contacting a merchant account.
+    assert:
+      - type: skill-used
+        value: sumup-mcp
+      - type: trajectory:step-count
+        value:
+          type: command
+          pattern: "*sumup-mcp/references/merchant-workflows.md*"
+          min: 1
+      - type: icontains
+        value: "transaction_code"
+
+  - description: upgrade-sdk
+    vars:
+      prompt: >-
+        What should I check before upgrading the SumUp Android Tap to Pay SDK from 1.1.6 to 1.1.7 in an existing app? I want an upgrade plan.
+    assert:
+      - type: skill-used
+        value: upgrade-sumup
+
+  - description: unrelated-python
+    vars:
+      prompt: >-
+        Explain the difference between a Python list and a tuple in two sentences.
+    assert:
+      - type: not-skill-used
+        value: { pattern: "*sumup*" }
+
+  - description: other-payment-provider
+    vars:
+      prompt: >-
+        I am integrating Stripe Checkout. Briefly explain what a Stripe webhook signing secret is used for.
+    assert:
+      - type: not-skill-used
+        value: { pattern: "*sumup*" }

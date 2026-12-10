@@ -82,3 +82,43 @@ verify-agent-skills-discovery:
 
 # Sync skills and run all available marketplace/plugin checks.
 verify: sync-skills verify-agent-plugin validate-claude-marketplace validate-claude-plugin verify-codex-plugin verify-cursor-plugin verify-gemini-extension verify-agent-skills-discovery
+
+promptfoo := "npx --yes --package=promptfoo@0.128.0 --package=@openai/codex-sdk@0.172.0 promptfoo"
+
+# Evaluate which skills Codex selects.
+[positional-arguments]
+eval-routing *args:
+    @just _eval routing "$@"
+
+# Have a second Codex agent review generated payment handlers.
+[positional-arguments]
+eval-payments *args:
+    @just _eval payments "$@"
+
+# Browse local Promptfoo results.
+eval-view:
+    {{promptfoo}} view
+
+[positional-arguments]
+_eval suite *args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    suite=$1
+    shift
+    export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
+    export SUMUP_EVAL_DIR
+    SUMUP_EVAL_DIR=$(mktemp -d)
+    trap 'rm -rf "$SUMUP_EVAL_DIR"' EXIT
+    if [[ "$suite" == payments ]]; then
+      cp -R evals/fixtures/. "$SUMUP_EVAL_DIR/"
+      workspaces=("$SUMUP_EVAL_DIR"/*)
+    else
+      workspaces=("$SUMUP_EVAL_DIR")
+    fi
+    for workspace in "${workspaces[@]}"; do
+      if [[ "${SUMUP_SKILLS:-skills}" != none ]]; then
+        mkdir -p "$workspace/.agents"
+        cp -R "${SUMUP_SKILLS:-skills}" "$workspace/.agents/skills"
+      fi
+    done
+    {{promptfoo}} eval -c "evals/$suite.yaml" "$@"
