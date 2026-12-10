@@ -1,6 +1,6 @@
 ---
 name: sumup
-description: Implement or modify SumUp payment integrations using Hosted Checkout, Card Widget, Checkouts API, saved cards, React Native Checkout, terminal SDKs, Tap to Pay, or Cloud API. Use for integration code and payment-flow reviews.
+description: Build, modify, or review SumUp payment code for Hosted Checkout, Card Widget, Checkouts API, saved cards, React Native Checkout, reader SDKs, Tap to Pay, or Cloud API.
 license: Apache-2.0
 ---
 
@@ -47,4 +47,4 @@ Open the references needed for the task; a flow may need both a channel guide an
 
 Use the project's existing checks and relevant sandbox scenarios. For payment-flow changes, cover success, decline (`11.00` where documented), and any affected callback, authentication, cancellation, or uncertain-result path. Reader-based tests and online test cards use different setups. State which checks ran and what still requires a device, credentials, or live-provider verification.
 
-If installed, `sumup-best-practices`, `sumup-debug`, `sumup-testing`, `sumup-mcp`, and `upgrade-sumup` cover selection, diagnosis, testing, MCP, and migrations. Use them when those tasks are requested; they are not prerequisites for this skill. Answer narrow questions directly without a full integration plan.
+Answer narrow implementation questions directly. For a request to choose a payment or authorization model, use `sumup-best-practices` when available.

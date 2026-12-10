@@ -1,6 +1,6 @@
 ---
 name: sumup-mcp
-description: Configure, authenticate, troubleshoot, or use the SumUp MCP server at mcp.sumup.com. Use for MCP client setup, missing tools, OAuth connection failures, merchant account queries, and SumUp documentation resources.
+description: Set up or troubleshoot SumUp MCP. Use it to look up documentation, inspect a merchant account, trace a checkout, check a payment or refund, or reconcile payouts.
 license: Apache-2.0
 ---
 
@@ -18,7 +18,7 @@ Complete OAuth in the client's browser flow. Verify a new connection with a read
 
 ## Documentation resources
 
-Use the hosted server's `docs` tool, when available, to find pages by keyword and read their Markdown.
+Use the connected `docs` tool to find pages by keyword and read their Markdown. For documentation without a SumUp sign-in, use the [public documentation MCP server](https://developer.sumup.com/tools/ai/mcp-server/#documentation-resources) at `https://developer.sumup.com/mcp` or fetch the docs directly.
 
 When the client supports MCP resources, read the [documentation index](https://developer.sumup.com/llms.txt) and [OpenAPI specification](https://developer.sumup.com/openapi.json). Otherwise fetch those URLs directly; the [API index](https://developer.sumup.com/api/llms.txt) links to endpoint pages and SDK samples. Use the installed tools and current contract rather than guessing tool names or parameters.
 
@@ -30,6 +30,8 @@ When the client supports MCP resources, read the [documentation index](https://d
 
 ## Account operations
 
+For checkout, transaction, refund, or payout questions, use the relevant [merchant workflow](references/merchant-workflows.md). If the tools expose `search`, `details`, and `execute`, find the operation, inspect its current schema, then call it with the requested merchant and identifiers. Use `whoami` to inspect the connected identity and granted scopes if authorization is unclear.
+
 Use tools only for the requested account and operation. Taking payments through SumUp MCP is not supported. For payment collection, help the user implement a SumUp API or SDK integration in their application; do not collect card details or invoke tools to process a payment or start a reader payment.
 
-For account queries, report the returned state with stable identifiers and relevant limits. A working query needs its result, not another setup guide. Do not infer payment success from a callback; use authorized reads to check the current state.
+Report the returned state with stable identifiers and relevant limits. Use authorized reads to verify payment state.

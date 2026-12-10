@@ -1,6 +1,6 @@
 ---
 name: sumup-debug
-description: Diagnose and fix failing SumUp payment integrations, including checkout errors, callback verification, widget mounting, merchant or currency mismatches, missing scopes, affiliate setup, and uncertain or duplicate payments. MCP connection setup belongs to sumup-mcp.
+description: Diagnose a reported SumUp payment integration failure, including checkout errors, callback problems, widget mounting, merchant or currency mismatches, missing scopes, affiliate setup, and uncertain or duplicate payments.
 license: Apache-2.0
 ---
 
