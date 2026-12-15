@@ -146,6 +146,7 @@ def validate():
             local_path(entry["logo"])
 
     account_endpoint = "https://mcp.sumup.com/mcp"
+    docs_endpoint = "https://developer.sumup.com/mcp"
     for path, server_name, fields in (
         ("mcp.json", name, {"type": "streamable-http", "url": account_endpoint}),
         (".mcp.json", name, {"type": "http", "url": account_endpoint}),
@@ -153,7 +154,11 @@ def validate():
         ("mcp_config.json", name, {"url": account_endpoint}),
         ("grok/.mcp.json", name, {"type": "http", "url": account_endpoint}),
     ):
-        require(read(path)["mcpServers"] == {server_name: fields},
+        docs_fields = {
+            key: docs_endpoint if value == account_endpoint else value
+            for key, value in fields.items()
+        }
+        require(read(path)["mcpServers"] == {server_name: fields, "sumup-docs": docs_fields},
                 f"{path}: unexpected MCP server configuration")
 
     gemini = read("gemini-extension.json")

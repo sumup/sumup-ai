@@ -6,6 +6,9 @@
   "mcpServers": {
     "sumup": {
       "httpUrl": "https://mcp.sumup.com/mcp"
+    },
+    "sumup-docs": {
+      "httpUrl": "https://developer.sumup.com/mcp"
     }
   }
 }

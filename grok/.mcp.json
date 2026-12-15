@@ -3,6 +3,10 @@
     "sumup": {
       "type": "http",
       "url": "https://mcp.sumup.com/mcp"
+    },
+    "sumup-docs": {
+      "type": "http",
+      "url": "https://developer.sumup.com/mcp"
     }
   }
 }

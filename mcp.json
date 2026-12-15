@@ -4,6 +4,10 @@
     "sumup": {
       "type": "streamable-http",
       "url": "https://mcp.sumup.com/mcp"
+    },
+    "sumup-docs": {
+      "type": "streamable-http",
+      "url": "https://developer.sumup.com/mcp"
     }
   }
 }

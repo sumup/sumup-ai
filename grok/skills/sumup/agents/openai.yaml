@@ -13,3 +13,8 @@ dependencies:
       description: "SumUp MCP server"
       transport: "streamable_http"
       url: "https://mcp.sumup.com/mcp"
+    - type: "mcp"
+      value: "sumup-docs"
+      description: "Public SumUp developer documentation"
+      transport: "streamable_http"
+      url: "https://developer.sumup.com/mcp"

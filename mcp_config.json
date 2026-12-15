@@ -2,6 +2,9 @@
   "mcpServers": {
     "sumup": {
       "url": "https://mcp.sumup.com/mcp"
+    },
+    "sumup-docs": {
+      "url": "https://developer.sumup.com/mcp"
     }
   }
 }
