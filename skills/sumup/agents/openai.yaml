@@ -17,4 +17,4 @@ dependencies:
       value: "sumup-docs"
       description: "Public SumUp developer documentation"
       transport: "streamable_http"
-      url: "https://developer.sumup.com/mcp"
+      url: "https://mcp.sumup.com/docs/mcp"

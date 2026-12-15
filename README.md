@@ -98,7 +98,7 @@ Standalone skills give your assistant integration guidance. To add either MCP co
 
 The SumUp plugin configures two [Model Context Protocol (MCP)](https://modelcontextprotocol.io/introduction) connections over Streamable HTTP.
 
-- **`sumup-docs`** at `https://developer.sumup.com/mcp` lets your assistant browse the public developer documentation with `list_pages` and read pages as Markdown with `get_page`. No SumUp sign-in is required.
+- **`sumup-docs`** at `https://mcp.sumup.com/docs/mcp` lets your assistant search and read public developer documentation and look up OpenAPI operation schemas. No SumUp sign-in is required.
 - **`sumup`** at `https://mcp.sumup.com/mcp` lets your assistant call SumUp APIs and search or read developer docs after you sign in with SumUp through OAuth.
 
 Verify the connection you need with a prompt:
