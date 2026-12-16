@@ -146,7 +146,7 @@ def validate():
             local_path(entry["logo"])
 
     account_endpoint = "https://mcp.sumup.com/mcp"
-    docs_endpoint = "https://developer.sumup.com/mcp"
+    docs_endpoint = "https://mcp.sumup.com/docs/mcp"
     for path, server_name, fields in (
         ("mcp.json", name, {"type": "streamable-http", "url": account_endpoint}),
         (".mcp.json", name, {"type": "http", "url": account_endpoint}),

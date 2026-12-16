@@ -7,7 +7,7 @@
     },
     "sumup-docs": {
       "type": "streamable-http",
-      "url": "https://developer.sumup.com/mcp"
+      "url": "https://mcp.sumup.com/docs/mcp"
     }
   }
 }

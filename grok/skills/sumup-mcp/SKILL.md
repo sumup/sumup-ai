@@ -10,14 +10,14 @@ First determine whether the request is to use available tools or to configure a 
 
 ## Choose a connection
 
-- For public docs, use `sumup-docs` at `https://developer.sumup.com/mcp` over Streamable HTTP. It needs no sign-in. Verify it by opening a known guide with `get_page`.
+- For public docs, use `sumup-docs` at `https://mcp.sumup.com/docs/mcp` over Streamable HTTP. It needs no sign-in. Verify it by opening a known guide with `get_page`.
 - For account tools, use `sumup` at `https://mcp.sumup.com/mcp` over Streamable HTTP. Have the user complete OAuth in their browser, then call `whoami` to verify the identity and scopes. Keep credentials in private client configuration or the process environment.
 
 The [SumUp plugin](https://developer.sumup.com/tools/ai/setup/) configures both connections. For direct configuration, follow the relevant section of [client setup](references/client-setup.md) and merge the entry with any existing servers.
 
 ## Documentation resources
 
-For public documentation, use `list_pages` and `get_page` on `sumup-docs` at `https://developer.sumup.com/mcp`. No SumUp sign-in is required. If the account connection is already active, its `docs` tool can search by question or keyword and read the selected page.
+For public documentation, use `search_pages` and `get_page` on `sumup-docs` at `https://mcp.sumup.com/docs/mcp`. Use `list_pages` to browse and `search_api_operations` with `get_api_operation` for exact API schemas. No SumUp sign-in is required. If the account connection is already active, its `docs` tool can search by question or keyword and read the selected page.
 
 When the client supports MCP resources, read the [documentation index](https://developer.sumup.com/llms.txt) and [OpenAPI specification](https://developer.sumup.com/openapi.json). Otherwise fetch those URLs directly; the [API index](https://developer.sumup.com/api/llms.txt) links to endpoint pages and SDK samples. Use the installed tools and current contract rather than guessing tool names or parameters.
 

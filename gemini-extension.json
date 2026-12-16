@@ -8,7 +8,7 @@
       "httpUrl": "https://mcp.sumup.com/mcp"
     },
     "sumup-docs": {
-      "httpUrl": "https://developer.sumup.com/mcp"
+      "httpUrl": "https://mcp.sumup.com/docs/mcp"
     }
   }
 }
