@@ -17,7 +17,7 @@ The [SumUp plugin](https://developer.sumup.com/tools/ai/setup/) configures both 
 
 ## Documentation resources
 
-For public documentation, use `search_pages` and `get_page` on `sumup-docs` at `https://mcp.sumup.com/docs/mcp`. Use `list_pages` to browse and `search_api_operations` with `get_api_operation` for exact API schemas. No SumUp sign-in is required. If the account connection is already active, its `docs` tool can search by question or keyword and read the selected page.
+On `sumup-docs`, use `search_pages` to find guides and pass a result URL to `get_page` to read the full Markdown. For exact API schemas, use `search_api_operations` and pass the operation ID to `get_api_operation`. If the account connection is already active, its `docs` tool can search by question or keyword and read the selected page.
 
 When the client supports MCP resources, read the [documentation index](https://developer.sumup.com/llms.txt) and [OpenAPI specification](https://developer.sumup.com/openapi.json). Otherwise fetch those URLs directly; the [API index](https://developer.sumup.com/api/llms.txt) links to endpoint pages and SDK samples. Use the installed tools and current contract rather than guessing tool names or parameters.
 
