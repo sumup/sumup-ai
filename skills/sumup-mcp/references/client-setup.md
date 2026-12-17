@@ -4,7 +4,7 @@ Read only the section for the client and transport being configured. If SumUp to
 
 ## Public documentation
 
-The SumUp plugin configures `sumup-docs`. For manual setup, add `https://mcp.sumup.com/docs/mcp` over Streamable HTTP. The server needs no sign-in. To verify it, ask the assistant to open the checkout testing guide with `get_page` and link to it. Use `list_pages` when you need to browse for a page.
+The SumUp plugin configures `sumup-docs`. For manual setup, add `https://mcp.sumup.com/docs/mcp` over Streamable HTTP. The server needs no sign-in. To verify the connection, ask the assistant to find the checkout testing guide with `search_pages`, read it with `get_page`, and link to it.
 
 For a docs-only connection in Codex or Claude Code, run the command for your client.
 
