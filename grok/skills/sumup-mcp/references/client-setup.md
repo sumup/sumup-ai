@@ -79,4 +79,4 @@ Open the bundled SumUp MCP server and sign in through the browser in Antigravity
 
 ### Other clients
 
-For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp assistant setup guide](https://developer.sumup.com/ai-features/setup/) and the client's current documentation. Use the client's actual configuration schema; field names differ between clients.
+For Gemini CLI, VS Code, Claude Desktop, or another client, consult the [SumUp assistant setup guide](https://developer.sumup.com/ai/setup/) and the client's current documentation. Use the client's actual configuration schema; field names differ between clients.

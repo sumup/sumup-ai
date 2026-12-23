@@ -24,7 +24,7 @@ curl -X POST \
   }'
 ```
 
-For partner attribution, include `app_id` and `key` in the optional `affiliate` object. See [Affiliate Keys](https://developer.sumup.com/developer-resources/authorization/affiliate-keys/#example-usage).
+For partner attribution, include `app_id` and `key` in the optional `affiliate` object. See [Affiliate Keys](https://developer.sumup.com/resources/authorization/affiliate-keys/#example-usage).
 
 The reader must be online. Checkout acceptance starts an asynchronous operation; it is not payment confirmation. Store `data.client_transaction_id` with the order before awaiting its result.
 

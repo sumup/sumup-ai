@@ -9,7 +9,7 @@ Agent skills and hosted MCP for SumUp integrations.
 
 </div>
 
-**Reading public docs?** Connect to [SumUp Docs](https://developer.sumup.com/ai-features/setup/#connect-to-public-documentation) without signing in.
+**Reading public docs?** Connect to [SumUp Docs](https://developer.sumup.com/ai/setup/#connect-to-public-documentation) without signing in.
 
 **Building an integration or using account tools?** Install the SumUp plugin for your assistant. It bundles skills and configures both MCP connections.
 
@@ -92,7 +92,7 @@ Use `https://github.com/sumup/sumup-ai` with the repository root as the plugin d
 npx skills add https://github.com/sumup/sumup-ai
 ```
 
-Standalone skills give your assistant integration guidance. To add either MCP connection separately, follow the [assistant setup guide](https://developer.sumup.com/ai-features/setup/).
+Standalone skills give your assistant integration guidance. To add either MCP connection separately, follow the [assistant setup guide](https://developer.sumup.com/ai/setup/).
 
 ## Model Context Protocol
 
@@ -106,6 +106,6 @@ Verify the connection you need with a prompt:
 - **Docs** — “Use `sumup-docs` to open the SumUp checkout testing guide and link to it.” The assistant should return a link on `developer.sumup.com`.
 - **Account** — “Use the `sumup` MCP connection to check my signed-in identity with `whoami`.” After sign-in, the tool returns your identity and OAuth scopes.
 
-For manual setup, follow the [docs-only quickstart](https://developer.sumup.com/ai-features/setup/#connect-to-public-documentation) or [choose your client for account access](https://developer.sumup.com/ai-features/setup/#choose-your-assistant).
+For manual setup, follow the [docs-only quickstart](https://developer.sumup.com/ai/setup/#connect-to-public-documentation) or [choose your client for account access](https://developer.sumup.com/ai/setup/#choose-your-assistant).
 
 [docs-badge]: https://img.shields.io/badge/SumUp-documentation-white.svg?logo=data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgY29sb3I9IndoaXRlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogICAgPHBhdGggZD0iTTIyLjI5IDBIMS43Qy43NyAwIDAgLjc3IDAgMS43MVYyMi4zYzAgLjkzLjc3IDEuNyAxLjcxIDEuN0gyMi4zYy45NCAwIDEuNzEtLjc3IDEuNzEtMS43MVYxLjdDMjQgLjc3IDIzLjIzIDAgMjIuMjkgMFptLTcuMjIgMTguMDdhNS42MiA1LjYyIDAgMCAxLTcuNjguMjQuMzYuMzYgMCAwIDEtLjAxLS40OWw3LjQ0LTcuNDRhLjM1LjM1IDAgMCAxIC40OSAwIDUuNiA1LjYgMCAwIDEtLjI0IDcuNjlabTEuNTUtMTEuOS03LjQ0IDcuNDVhLjM1LjM1IDAgMCAxLS41IDAgNS42MSA1LjYxIDAgMCAxIDcuOS03Ljk2bC4wMy4wM2MuMTMuMTMuMTQuMzUuMDEuNDlaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KPC9zdmc+
