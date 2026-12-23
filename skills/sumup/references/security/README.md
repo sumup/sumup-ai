@@ -1,6 +1,6 @@
 # Security and Authorization
 
-> Prefer the latest SumUp docs first: `https://developer.sumup.com/tools/authorization/index.md`
+> Prefer the latest SumUp docs first: `https://developer.sumup.com/developer-resources/authorization/index.md`
 > LLM entrypoint for discovery: `https://developer.sumup.com/llms.txt`
 
 ## API keys

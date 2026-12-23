@@ -26,7 +26,7 @@ A custom backend may still use hosted, widget, or SDK payment collection. Do not
 
 ## Choose credentials and verify payment state
 
-- Use a secret API key on the server for its owning merchant. Use OAuth when other merchants authorize the application. Check endpoint permissions and any required OAuth scope verification in the [authorization guide](https://developer.sumup.com/tools/authorization/).
+- Use a secret API key on the server for its owning merchant. Use OAuth when other merchants authorize the application. Check endpoint permissions and any required OAuth scope verification in the [authorization guide](https://developer.sumup.com/developer-resources/authorization/).
 - Public `sup_pk_` merchant keys belong in supported checkout clients; secret `sup_sk_` keys and OAuth client secrets do not. Sandbox behavior follows the authenticated merchant, not an assumed key-prefix tier.
 - Supply the Affiliate Key and matching app identifier when the integration requires them. Cloud API accepts affiliate metadata for partner attribution.
 - Match the checkout/transaction to the expected merchant, order reference, amount, and currency. Retrieve final payment state before fulfillment; callback delivery and HTTP success are not enough.

@@ -13,7 +13,7 @@ First determine whether the request is to use available tools or to configure a 
 - For public docs, use `sumup-docs` at `https://mcp.sumup.com/docs/mcp` over Streamable HTTP. It needs no sign-in. Verify it by opening a known guide with `get_page`.
 - For account tools, use `sumup` at `https://mcp.sumup.com/mcp` over Streamable HTTP. Have the user complete OAuth in their browser, then call `whoami` to verify the identity and scopes. Keep credentials in private client configuration or the process environment.
 
-The [SumUp plugin](https://developer.sumup.com/tools/ai/setup/) configures both connections. For direct configuration, follow the relevant section of [client setup](references/client-setup.md) and merge the entry with any existing servers.
+The [SumUp plugin](https://developer.sumup.com/ai-features/setup/) configures both connections. For direct configuration, follow the relevant section of [client setup](references/client-setup.md) and merge the entry with any existing servers.
 
 ## Documentation resources
 
